@@ -1,0 +1,277 @@
+<div class="fronts-form fronts-edit" data-theme="{{state.theme}}">
+
+  <div class="fronts-title-row">
+    <input type="text" class="fronts-name-input" data-field="name" value="{{state.name}}"
+      placeholder="{{localize "FRONTS.Field.NamePlaceholder"}}">
+
+    <div class="fronts-category-toggle">
+      <button type="button" class="{{#if (eq state.category "campaign")}}active{{/if}}"
+        data-action="setCategory" data-category="campaign" title="{{localize "FRONTS.Category.campaign"}}">
+        <i class="fas fa-globe"></i> {{localize "FRONTS.Category.campaign"}}
+      </button>
+      <button type="button" class="{{#if (eq state.category "adventure")}}active{{/if}}"
+        data-action="setCategory" data-category="adventure" title="{{localize "FRONTS.Category.adventure"}}">
+        <i class="fas fa-map"></i> {{localize "FRONTS.Category.adventure"}}
+      </button>
+    </div>
+
+    {{#if (eq state.category "adventure")}}
+    <div class="fronts-parent-front">
+      <label>{{localize "FRONTS.Section.ParentFront.Label"}}</label>
+      <select data-field="parentFrontId">
+        <option value="">{{localize "FRONTS.Section.ParentFront.None"}}</option>
+        {{#each campaignFronts}}
+        <option value="{{this.id}}" {{#if (eq this.id ../state.parentFrontId)}}selected{{/if}}>{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+    {{/if}}
+
+    <details class="theme-switcher">
+      <summary title="{{localize "FRONTS.Theme.SwitchTitle"}}"><i class="fas {{themeIcon}}"></i></summary>
+      <div class="theme-menu">
+        {{#each themes as |theme|}}
+        <button type="button" class="theme-option {{#if (eq theme.id ../state.theme)}}active{{/if}}"
+          data-action="setTheme" data-theme="{{theme.id}}">
+          <i class="fas {{theme.icon}}"></i> {{theme.label}}
+        </button>
+        {{/each}}
+      </div>
+    </details>
+  </div>
+
+  <textarea class="fronts-desc-input" data-field="description" rows="2"
+    placeholder="{{localize "FRONTS.Field.DescriptionPlaceholder"}}">{{state.description}}</textarea>
+
+  <div class="fronts-meta-grid">
+    <div class="fronts-meta-col">
+      <h3>
+        <i class="fas fa-users"></i> {{localize "FRONTS.Section.Cast.Title"}}
+        <button type="button" class="section-add" data-action="addCast" title="{{localize "FRONTS.Section.Cast.Add"}}">
+          <i class="fas fa-plus"></i>
+        </button>
+      </h3>
+      <div class="chip-list chip-list-full">
+        {{#each cast as |member index|}}
+        <div class="chip cast-chip">
+          <div class="cast-name-drop{{#if member.uuid}} is-linked{{/if}}" data-index="{{index}}"
+            title="{{localize "FRONTS.Cast.DropHint"}}">
+            {{#if member.uuid}}
+              {{#if member.img}}
+              <span class="cast-avatar-wrap" data-action="openCastLink" data-index="{{index}}"
+                title="{{localize "FRONTS.Cast.OpenLinked"}}">
+                <img class="cast-avatar" src="{{member.img}}" alt="">
+                <span class="cast-avatar-preview" style="background-image: url('{{member.img}}')"></span>
+              </span>
+              {{else}}
+              <i class="fas {{member.icon}} cast-link-icon" data-action="openCastLink" data-index="{{index}}"
+                title="{{localize "FRONTS.Cast.OpenLinked"}}"></i>
+              {{/if}}
+            {{/if}}
+            <input type="text" class="cast-name" data-field="cast.{{index}}.name" value="{{member.name}}"
+              placeholder="{{localize "FRONTS.Cast.NamePlaceholder"}}">
+          </div>
+          <input type="text" class="cast-description" data-field="cast.{{index}}.description"
+            value="{{member.description}}" placeholder="{{localize "FRONTS.Cast.DescriptionPlaceholder"}}">
+          <button type="button" class="chip-remove" data-action="removeCast" data-index="{{index}}" title="{{localize "FRONTS.Cast.Remove"}}">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="fronts-meta-col">
+      <h3>
+        <i class="fas fa-question-circle"></i> {{localize "FRONTS.Section.Stakes.Title"}}
+        <button type="button" class="section-add" data-action="addStake" title="{{localize "FRONTS.Section.Stakes.Add"}}">
+          <i class="fas fa-plus"></i>
+        </button>
+      </h3>
+      <div class="chip-list chip-list-full">
+        {{#each state.stakes as |question index|}}
+        <div class="chip">
+          <input type="text" data-field="stakes.{{index}}" value="{{question}}"
+            placeholder="{{localize "FRONTS.Stakes.Placeholder"}}">
+          <button type="button" class="chip-remove" data-action="removeStake" data-index="{{index}}" title="{{localize "FRONTS.Stakes.Remove"}}">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+
+  <div class="fronts-dangers-header">
+    <h3><i class="fas fa-skull-crossbones"></i> {{localize "FRONTS.Section.Dangers.Title"}}</h3>
+    <span class="fronts-dangers-hint">{{localize "FRONTS.Section.Dangers.Hint"}}</span>
+    <button type="button" class="section-add fronts-dangers-actions-start" data-action="pasteDanger" title="{{localize "FRONTS.Danger.Paste"}}">
+      <i class="fas fa-paste"></i>
+    </button>
+    <button type="button" class="section-add" data-action="addDanger" title="{{localize "FRONTS.Section.Dangers.Add"}}">
+      <i class="fas fa-plus"></i>
+    </button>
+  </div>
+
+  <div class="fronts-dangers-row">
+    {{#each dangers as |danger dIndex|}}
+    <div class="danger-card">
+      <div class="danger-card-flip {{#if danger.flipped}}is-flipped{{/if}}">
+      <div class="danger-card-face danger-card-front">
+      <div class="danger-card-head">
+        <div class="danger-card-head-top">
+          <span class="danger-index-badge">{{danger.number}}</span>
+          <input type="text" class="danger-name" data-field="dangers.{{dIndex}}.name" value="{{danger.name}}"
+            placeholder="{{localize "FRONTS.Danger.NamePlaceholder"}}">
+          <button type="button" class="danger-copy" data-action="copyDanger" data-danger-index="{{dIndex}}"
+            title="{{localize "FRONTS.Danger.Copy"}}">
+            <i class="fas fa-copy"></i>
+          </button>
+          <button type="button" class="danger-flip-toggle" data-action="flipDanger" data-danger-index="{{dIndex}}"
+            title="{{localize "FRONTS.Danger.FlipToMoves"}}">
+            <i class="fas fa-arrows-rotate"></i>
+          </button>
+          <button type="button" class="danger-remove" data-action="removeDanger" data-danger-index="{{dIndex}}"
+            title="{{localize "FRONTS.Danger.Remove"}}">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+
+        <div class="form-row danger-type-row">
+          <div class="danger-field-row">
+            <input type="text" class="danger-type-input" data-field="dangers.{{dIndex}}.type"
+              value="{{danger.type}}" placeholder="{{localize "FRONTS.Danger.TypePlaceholder"}}">
+            <details class="danger-type-picker">
+              <summary title="{{localize "FRONTS.Danger.PickCategoryTitle"}}"><i class="fas fa-shapes"></i></summary>
+              <div class="danger-type-menu danger-type-menu-flat">
+                {{#each ../dangerCategories as |category|}}
+                <button type="button" class="type-menu-option" data-action="selectDangerCategory"
+                  data-danger-index="{{dIndex}}" data-type-group="{{category.id}}">
+                  <span class="type-menu-option-name">{{category.label}}</span>
+                </button>
+                {{/each}}
+              </div>
+            </details>
+            <details class="danger-type-picker">
+              <summary title="{{localize "FRONTS.Danger.PickMoveTitle"}}"><i class="fas fa-list-ul"></i></summary>
+              <div class="danger-type-menu">
+                {{#if danger.moveGroups.length}}
+                {{#each danger.moveGroups as |category|}}
+                <div class="type-menu-group">
+                  <div class="type-menu-group-label">{{category.label}}</div>
+                  {{#each category.types as |opt|}}
+                  <button type="button" class="type-menu-option" data-action="selectDangerMove"
+                    data-danger-index="{{dIndex}}" data-type-name="{{opt.name}}" data-type-group="{{category.id}}"
+                    data-type-group-label="{{category.label}}" data-type-impulse="{{opt.impulse}}">
+                    <span class="type-menu-option-name">{{opt.name}}</span>
+                    <span class="type-menu-option-impulse">{{localize "FRONTS.Danger.ImpulseLabel"}} {{opt.impulse}}</span>
+                  </button>
+                  {{/each}}
+                </div>
+                {{/each}}
+                {{else}}
+                <div class="type-menu-empty">{{localize "FRONTS.Danger.PickCategoryFirst"}}</div>
+                {{/if}}
+              </div>
+            </details>
+          </div>
+
+          <div class="danger-field-row">
+            <span class="danger-impulse-label">{{localize "FRONTS.Danger.ImpulseLabel"}}</span>
+            <input type="text" class="danger-impulse-input" data-field="dangers.{{dIndex}}.impulse"
+              value="{{danger.impulse}}" placeholder="{{localize "FRONTS.Danger.ImpulsePlaceholder"}}">
+          </div>
+        </div>
+      </div>
+
+      <div class="danger-card-body">
+        <div class="portent-timeline">
+          {{#each danger.portents as |portent pIndex|}}
+          <div class="timeline-node {{#if portent.done}}is-done{{/if}}">
+            <div class="node-rail">
+              <label class="node-dot" title="{{localize "FRONTS.Danger.Portent.MarkTitle"}}">
+                <input type="checkbox" class="node-dot-input"
+                  data-field="dangers.{{dIndex}}.portents.{{pIndex}}.done" {{#if portent.done}}checked{{/if}}>
+                <i class="fas fa-check"></i>
+              </label>
+              <span class="node-line"></span>
+            </div>
+            <div class="node-body">
+              <input type="text" class="node-text" data-field="dangers.{{dIndex}}.portents.{{pIndex}}.text"
+                value="{{portent.text}}" placeholder="{{localize "FRONTS.Danger.Portent.Placeholder"}}">
+              <button type="button" class="node-remove" data-action="removePortent" data-danger-index="{{dIndex}}"
+                data-index="{{pIndex}}" title="{{localize "FRONTS.Danger.Portent.Remove"}}">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          {{/each}}
+
+          <div class="timeline-node doom-node {{#if danger.allPortentsDone}}is-triggered{{/if}}">
+            <div class="node-rail">
+              <span class="node-dot doom-dot"><i class="fas fa-skull"></i></span>
+            </div>
+            <div class="node-body doom-body">
+              <select data-field="dangers.{{dIndex}}.impendingDoom">
+                <option value="">{{localize "FRONTS.Danger.Doom.Placeholder"}}</option>
+                <option value="custom" {{#if (eq danger.impendingDoom "custom")}}selected{{/if}}>{{localize "FRONTS.Danger.Doom.Custom"}}</option>
+                {{#each ../dooms as |doom|}}
+                <option value="{{doom.id}}" {{#if (eq danger.impendingDoom doom.id)}}selected{{/if}}>{{doom.name}} ({{doom.description}})</option>
+                {{/each}}
+              </select>
+              {{#if (eq danger.impendingDoom "custom")}}
+              <input type="text" data-field="dangers.{{dIndex}}.customDoom" value="{{danger.customDoom}}"
+                placeholder="{{localize "FRONTS.Danger.Doom.CustomPlaceholder"}}">
+              {{/if}}
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="portent-add" data-action="addPortent" data-danger-index="{{dIndex}}">
+          <i class="fas fa-plus"></i> {{localize "FRONTS.Danger.Portent.Add"}}
+        </button>
+      </div>
+      </div>
+
+      <div class="danger-card-face danger-card-back">
+        <div class="danger-back-head">
+          <span class="danger-index-badge">{{danger.number}}</span>
+          <div class="danger-back-heading">
+            <div class="danger-back-name">{{danger.name}}</div>
+            <div class="danger-back-type">{{danger.type}}</div>
+            <div class="danger-back-impulse"><span class="danger-impulse-label">{{localize "FRONTS.Danger.ImpulseLabel"}}</span> <span class="danger-back-impulse-value">{{danger.impulse}}</span></div>
+          </div>
+          <button type="button" class="danger-flip-toggle" data-action="flipDanger" data-danger-index="{{dIndex}}"
+            title="{{localize "FRONTS.Danger.FlipToFront"}}">
+            <i class="fas fa-arrows-rotate"></i>
+          </button>
+        </div>
+
+        <hr class="danger-back-divider">
+
+        <div class="danger-moves">
+          <h5 class="danger-moves-title">{{localize "FRONTS.Danger.MovesTitle"}}</h5>
+          {{#each danger.moves as |move mIndex|}}
+          <input type="text" class="danger-move-input" data-field="dangers.{{dIndex}}.moves.{{mIndex}}"
+            value="{{move}}">
+          {{/each}}
+        </div>
+      </div>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <footer class="fronts-footer">
+    <button type="button" data-action="cancel">
+      <i class="fas fa-times"></i> {{localize "FRONTS.Footer.Cancel"}}
+    </button>
+    <button type="button" data-action="viewFront">
+      <i class="fas fa-eye"></i> {{localize "FRONTS.Footer.View"}}
+    </button>
+    <button type="submit">
+      <i class="fas fa-save"></i> {{localize "FRONTS.Footer.Save"}}
+    </button>
+  </footer>
+
+</div>

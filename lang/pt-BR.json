@@ -1,0 +1,228 @@
+{
+  "FRONTS": {
+    "Action": {
+      "New": "Frentes",
+      "Import": "Importar Frente",
+      "Edit": "Editar Frente",
+      "View": "Ver Frente"
+    },
+    "App": {
+      "Title": "Ficha de Frente",
+      "ViewTitle": "Frente"
+    },
+    "Category": {
+      "campaign": "Campanha",
+      "adventure": "Aventura"
+    },
+    "Theme": {
+      "fantasy": "Fantasia",
+      "cyberpunk": "Cyberpunk",
+      "modern": "Moderno",
+      "old-west": "Velho Oeste",
+      "classic": "Clássico",
+      "SwitchTitle": "Escolher tema"
+    },
+    "Field": {
+      "NamePlaceholder": "Nome da Frente — ex.: A Abertura do Portão Branco",
+      "DescriptionPlaceholder": "Poucas palavras para lembrar do que se trata a frente"
+    },
+    "Section": {
+      "Cast": { "Title": "Elenco", "Add": "Adicionar ao elenco" },
+      "Stakes": { "Title": "O Que Está em Jogo", "Add": "Adicionar pergunta" },
+      "Dangers": { "Title": "Perigos", "Hint": "2 ou 3 perigos, cada um levando a um desastre iminente", "Add": "Adicionar perigo" },
+      "ParentFront": { "Label": "Frente de Campanha", "None": "— Nenhuma —" },
+      "LinkedAdventures": { "Label": "Frentes de Aventura" }
+    },
+    "Cast": {
+      "NamePlaceholder": "Nome do PNJ ou grupo",
+      "DescriptionPlaceholder": "Descrição breve",
+      "Remove": "Remover",
+      "DropHint": "Arraste um Ator ou Cena aqui para vincular",
+      "OpenLinked": "Abrir ficha vinculada"
+    },
+    "Stakes": {
+      "Placeholder": "Uma pergunta concreta sobre o que está em jogo",
+      "Remove": "Remover"
+    },
+    "Danger": {
+      "NamePlaceholder": "Nome do Perigo",
+      "TypePlaceholder": "Tipo do Perigo",
+      "PickCategoryTitle": "Escolher tipo (categoria)",
+      "PickMoveTitle": "Escolher movimento relacionado ao tipo",
+      "PickCategoryFirst": "Escolha um tipo primeiro",
+      "ImpulseLabel": "Impulso:",
+      "ImpulsePlaceholder": "Preenchido ao escolher um movimento",
+      "FlipToMoves": "Ver Movimentos do MJ",
+      "FlipToFront": "Ver Perigo",
+      "Remove": "Remover perigo",
+      "Copy": "Copiar perigo",
+      "Paste": "Colar perigo",
+      "MovesTitle": "Movimentos:",
+      "Portent": {
+        "Placeholder": "Presságio terrível",
+        "Add": "Presságio",
+        "MarkTitle": "Marcar presságio como ocorrido",
+        "Remove": "Remover"
+      },
+      "Doom": {
+        "Placeholder": "— Desastre Iminente —",
+        "Custom": "Personalizado…",
+        "CustomPlaceholder": "Desastre personalizado"
+      }
+    },
+    "Footer": {
+      "Cancel": "Cancelar",
+      "Save": "Salvar",
+      "Edit": "Editar",
+      "View": "Visualizar"
+    },
+    "DangerCategory": {
+      "ambitious-organizations": { "label": "Organizações Ambiciosas" },
+      "planar-forces": { "label": "Forças Planares" },
+      "arcane-enemies": { "label": "Inimigos Arcanos" },
+      "hordes": { "label": "Hordas" },
+      "cursed-places": { "label": "Lugares Amaldiçoados" }
+    },
+    "DangerType": {
+      "deviant-good": { "name": "Bem Desviado", "impulse": "fazer o que é \"certo\" independente do custo" },
+      "thieves-guild": { "name": "Guilda de Ladrões", "impulse": "tomar através de subterfúgio" },
+      "cult": { "name": "Culto", "impulse": "infestar a partir de dentro" },
+      "religious-organization": { "name": "Organização Religiosa", "impulse": "estabelecer e seguir doutrinas" },
+      "corrupt-government": { "name": "Governo Corrupto", "impulse": "manter o status quo" },
+      "cabal": { "name": "Cabala", "impulse": "absorver aqueles que estejam no poder, crescer" },
+
+      "god": { "name": "Deus", "impulse": "reunir seguidores" },
+      "demon-prince": { "name": "Príncipe Demônio", "impulse": "abrir os portões do Inferno" },
+      "elemental-lord": { "name": "Lorde Elemental", "impulse": "desfazer a criação em seus componentes mais básicos" },
+      "force-of-chaos": { "name": "Força do Caos", "impulse": "destruir qualquer semblante de ordem" },
+      "choir-of-angels": { "name": "Coral de Anjos", "impulse": "julgar" },
+      "construct-of-order": { "name": "Construto da Ordem", "impulse": "eliminar qualquer desordem perceptível" },
+
+      "lords-of-the-undead": { "name": "Lordes dos Mortos-Vivos", "impulse": "buscar a verdadeira imortalidade" },
+      "power-mad-wizards": { "name": "Magos Enlouquecidos pelo Poder", "impulse": "buscar poder mágico" },
+      "sentient-artifact": { "name": "Artefato Consciente", "impulse": "encontrar um portador digno" },
+      "ancestral-curse": { "name": "Maldição Ancestral", "impulse": "prender" },
+      "the-chosen-one": { "name": "O Escolhido", "impulse": "cumprir ou se amargurar com seu destino" },
+      "dragon": { "name": "Dragão", "impulse": "reunir ouro e joias, proteger sua ninhada" },
+
+      "nomadic-barbarians": { "name": "Bárbaros Nômades", "impulse": "ficar mais forte, fazer seus inimigos fugirem" },
+      "humanoid-creatures": { "name": "Criaturas Humanoides", "impulse": "crescer, multiplicar e consumir" },
+      "underworld-dwellers": { "name": "Habitantes do Submundo", "impulse": "defender seus complexos dos forasteiros" },
+      "undead-plague": { "name": "Praga de Mortos-Vivos", "impulse": "espalhar" },
+
+      "abandoned-tower": { "name": "Torre Abandonada", "impulse": "atrair aqueles de vontade fraca" },
+      "blighted-land": { "name": "Terreno Maldito", "impulse": "gerar o mal" },
+      "elemental-vortex": { "name": "Vórtice Elemental", "impulse": "crescer, estraçalhar a realidade" },
+      "portal-of-darkness": { "name": "Portal das Trevas", "impulse": "expelir demônios" },
+      "shadowlands": { "name": "Terras Sombrias", "impulse": "corromper ou consumir os vivos" },
+      "place-of-power": { "name": "Local de Poder", "impulse": "ser controlado ou domado" }
+    },
+    "DangerMoves": {
+      "ambitious-organizations": {
+        "0": "Atacar alguém por meios furtivos (sequestros, etc.)",
+        "1": "Atacar alguém diretamente (com uma gangue ou um único atacante)",
+        "2": "Absorver ou subornar alguém importante (um aliado, talvez)",
+        "3": "Influenciar uma instituição poderosa (mudar uma lei, manipular uma doutrina)",
+        "4": "Estabelecer um novo comando (dentro da organização)",
+        "5": "Tomar territórios ou recursos",
+        "6": "Negociar um pacto",
+        "7": "Observar um oponente potencial detalhadamente"
+      },
+      "planar-forces": {
+        "0": "Mudar uma organização (corromper ou infiltrar através de influência)",
+        "1": "Conceder sonhos proféticos",
+        "2": "Amaldiçoar um inimigo",
+        "3": "Extrair uma promessa em troca de um dom",
+        "4": "Atacar indiretamente, através de intermediários",
+        "5": "Atacar diretamente, em momentos raros nos quais as estrelas se encontrarem na posição adequada",
+        "6": "Nutrir inimizades com outros poderes semelhantes",
+        "7": "Expor alguém à uma verdade, desejada ou indesejada"
+      },
+      "arcane-enemies": {
+        "0": "Aprender conhecimentos proibidos",
+        "1": "Conjurar um feitiço através do tempo e do espaço",
+        "2": "Atacar um inimigo com magia, diretamente ou não",
+        "3": "Espionar alguém através de um feitiço de observação",
+        "4": "Recrutar um seguidor",
+        "5": "Tentar alguém com promessas",
+        "6": "Exigir um sacrifício"
+      },
+      "hordes": {
+        "0": "Atacar um bastião da civilização",
+        "1": "Abraçar o caos interno",
+        "2": "Mudar repentinamente sua direção",
+        "3": "Sobrepujar uma força menor",
+        "4": "Fazer uma exibição de dominância",
+        "5": "Abandonar o velho lar, buscar por um novo",
+        "6": "Crescer em tamanho através da multiplicação ou conquista",
+        "7": "Apontar um campeão",
+        "8": "Declarar guerra e agir de acordo com tal declaração em hesitação ou deliberação"
+      },
+      "cursed-places": {
+        "0": "Vomitar um demônio menor",
+        "1": "Espalhar-se para um lugar adjacente",
+        "2": "Atrair alguém",
+        "3": "Aumentar sua intensidade ou profundidade",
+        "4": "Deixar efeitos contínuos em habitantes ou visitantes",
+        "5": "Esconder algo",
+        "6": "Oferecer poder",
+        "7": "Reduzir ou aumentar efeitos de feitiços",
+        "8": "Confundir ou ofuscar a verdade ou a direção",
+        "9": "Corromper alguma lei natural"
+      }
+    },
+    "Doom": {
+      "tyranny": { "name": "Tirania", "description": "dos fortes sobre os fracos, ou dos poucos sobre os muitos" },
+      "pestilence": { "name": "Pestilência", "description": "doenças se alastrando, o fim do bem estar" },
+      "destruction": { "name": "Destruição", "description": "apocalipse, ruína e desgraça" },
+      "usurpation": { "name": "Usurpação", "description": "a corrente da ordem se desfaz, alguém é retirado de seu lugar de direito" },
+      "impoverishment": { "name": "Empobrecimento", "description": "escravização, o abandono da bondade e do que é correto" },
+      "rampant-chaos": { "name": "Caos Excessivo", "description": "leis da realidade, da sociedade, ou qualquer ordem, são dissolvidas" }
+    },
+    "Journal": {
+      "FolderName": "Frentes",
+      "MovesSuffix": "Movimentos",
+      "Section": {
+        "Description": "Descrição",
+        "Cast": "Elenco",
+        "Stakes": "O Que Está em Jogo",
+        "Dangers": "Perigos",
+        "Impulse": "Impulso",
+        "Portents": "Presságios Terríveis",
+        "Doom": "Desastre Iminente",
+        "Moves": "Movimentos do MJ",
+        "ParentFront": "Frente de Campanha",
+        "LinkedAdventures": "Frentes de Aventura Vinculadas"
+      },
+      "NoneOccurred": "(nenhum ocorreu ainda)",
+      "NoLinkedAdventures": "(nenhuma frente de aventura vinculada ainda)"
+    },
+    "Notify": {
+      "SaveSuccess": "Frente \"{name}\" salva.",
+      "NameRequired": "Dê um nome à Frente antes de salvar.",
+      "CopySuccess": "Perigo copiado.",
+      "PasteSuccess": "Perigo colado.",
+      "PasteFailure": "Nenhum perigo encontrado na área de transferência.",
+      "ImportSuccess": "{count} Frente(s) importada(s).",
+      "ImportSkipped": "{count} arquivo(s) ignorado(s) por já existirem neste mundo.",
+      "ImportParseFailure": "Não foi possível ler \"{file}\".",
+      "ImportNotAFront": "\"{file}\" não é uma exportação de Frente.",
+      "ImportNoFrontsFound": "Nenhuma Frente encontrada em \"{file}\".",
+      "ImportUnsupportedType": "\"{file}\" não é um tipo de arquivo suportado (.json, .md, .pdf).",
+      "SaveFailure": "Não foi possível salvar a Frente \"{name}\".",
+      "ImportSaveFailure": "Não foi possível importar \"{file}\".",
+      "ImportLayoutWarning": "Frente(s) importada(s) de \"{file}\", mas o layout do PDF parece diferente do esperado — verifique os Perigos e Prenúncios."
+    },
+    "Settings": {
+      "Theme": {
+        "name": "Tema padrão da Ficha de Frentes",
+        "hint": "Tema visual usado ao abrir a ficha de Frentes.",
+        "fantasy": "Fantasia",
+        "cyberpunk": "Cyberpunk",
+        "modern": "Moderno",
+        "old-west": "Velho Oeste",
+        "classic": "Clássico"
+      }
+    }
+  }
+}

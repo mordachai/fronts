@@ -1,0 +1,60 @@
+<section class="fronts-journal">
+  <p class="fronts-journal-category"><strong>{{categoryLabel}}</strong></p>
+
+  {{#if parentFrontLink}}
+  <p class="fronts-journal-parent">{{localize "FRONTS.Journal.Section.ParentFront"}}: {{{parentFrontLink}}}</p>
+  {{/if}}
+
+  {{#if description}}
+  <p class="fronts-journal-description">{{description}}</p>
+  {{/if}}
+
+  <h2>{{localize "FRONTS.Section.Cast.Title"}}</h2>
+  <ul class="fronts-journal-cast">
+    {{#each cast}}
+    <li><strong>{{#if this.nameLink}}{{{this.nameLink}}}{{else}}{{this.name}}{{/if}}</strong>{{#if this.description}} — {{this.description}}{{/if}}</li>
+    {{/each}}
+  </ul>
+
+  <h2>{{localize "FRONTS.Journal.Section.Stakes"}}</h2>
+  <ul class="fronts-journal-stakes">
+    {{#each stakes}}
+    <li>{{this}}</li>
+    {{/each}}
+  </ul>
+
+  <h2>{{localize "FRONTS.Journal.Section.Dangers"}}</h2>
+  <div class="fronts-journal-dangers">
+    {{#each dangers}}
+    <div class="fronts-journal-danger" data-danger-index="{{this.number}}">
+      <h3>{{this.number}}. {{this.name}}</h3>
+      {{#if this.typeLabel}}<p class="fronts-journal-danger-type">{{this.typeLabel}}</p>{{/if}}
+      {{#if this.impulse}}
+      <p class="fronts-journal-danger-impulse"><em>{{../impulseLabel}}</em> {{this.impulse}}</p>
+      {{/if}}
+      {{#if this.portents.length}}
+      <p class="fronts-journal-danger-heading">{{../portentsLabel}}</p>
+      <ul class="fronts-journal-portents">
+        {{#each this.portents}}
+        <li{{#if this.done}} class="is-done"{{/if}}>{{this.text}}</li>
+        {{/each}}
+      </ul>
+      {{/if}}
+      {{#if this.doomLabel}}
+      <p class="fronts-journal-danger-doom"><strong>{{../doomSectionLabel}}</strong> {{this.doomLabel}}</p>
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+
+  {{#if isCampaign}}
+  <h2>{{localize "FRONTS.Journal.Section.LinkedAdventures"}}</h2>
+  <ul class="fronts-journal-linked">
+    {{#each linkedAdventureLinks}}
+    <li>{{{this}}}</li>
+    {{else}}
+    <li class="fronts-journal-empty">{{localize "FRONTS.Journal.NoLinkedAdventures"}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</section>

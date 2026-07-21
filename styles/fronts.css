@@ -1,0 +1,1579 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&family=Cinzel:wght@500;700&family=IM+Fell+English&family=Rye&family=Special+Elite&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---------------------------------------------------------------- */
+/* Base layout — theme-agnostic structure, all color/type via vars  */
+/* ---------------------------------------------------------------- */
+
+.fronts-form {
+  --radius: 8px;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-alt: #f0f1f4;
+  --border: #dfe2e8;
+  --border-accent: #3b82f6;
+  --text: #1a1d29;
+  --text-muted: #6b7280;
+  --accent: #3b82f6;
+  --accent-2: #14b8a6;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --glow: none;
+  --on-bg: var(--text);
+  --on-bg-muted: var(--text-muted);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  height: 100%;
+  overflow-y: auto;
+  padding: 0.9rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  border-radius: var(--radius);
+  line-height: 1.3;
+}
+
+.fronts-form * {
+  box-sizing: border-box;
+  color: inherit;
+}
+
+/* Exclude <i> so Font Awesome's own icon font isn't overridden by inheritance */
+.fronts-form *:not(i) {
+  font-family: inherit;
+}
+
+.fronts-form h3 {
+  font-family: var(--font-heading);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.02em;
+  color: var(--on-bg);
+}
+
+.fronts-form input[type="text"],
+.fronts-form textarea,
+.fronts-form select {
+  background: var(--surface);
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: calc(var(--radius) * 0.6);
+  padding: 0.3rem 0.5rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  width: 100%;
+}
+
+.fronts-form select option,
+.fronts-form select optgroup {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.fronts-form input[type="text"]::placeholder,
+.fronts-form textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.fronts-form input[type="text"]:focus,
+.fronts-form textarea:focus,
+.fronts-form select:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.fronts-form button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Title row: name input + category toggle + theme switcher, all in one line */
+
+.fronts-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-switcher {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.theme-switcher summary {
+  list-style: none;
+  cursor: pointer;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
+  font-size: 1rem;
+  box-shadow: var(--glow);
+}
+
+.theme-switcher summary::-webkit-details-marker { display: none; }
+
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 20;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 10.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) * 0.6);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.theme-option:hover { background: var(--surface-alt); }
+.theme-option.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+.fronts-category-toggle {
+  display: flex;
+  flex: 0 0 auto;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.fronts-category-toggle button {
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.03em;
+}
+
+.fronts-category-toggle button.active {
+  background: var(--accent);
+  color: var(--surface);
+  box-shadow: var(--glow);
+}
+
+.fronts-parent-front {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.fronts-parent-front label {
+  font-size: 0.75rem;
+  color: var(--on-bg-muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.fronts-parent-front select {
+  min-width: 0;
+  max-width: 12rem;
+  font-size: 0.85rem;
+}
+
+/* Title row */
+
+.fronts-name-input {
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 0.5rem 0.7rem;
+  border-color: var(--border-accent);
+  border-width: 2px;
+  color: var(--text);
+}
+
+.fronts-desc-input {
+  resize: vertical;
+}
+
+/* Cast / stakes chip lists */
+
+.fronts-meta-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1rem;
+}
+
+.fronts-meta-col h3 {
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.section-add {
+  margin-left: auto;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px dashed var(--border-accent);
+  background: transparent;
+  color: var(--on-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+}
+
+.section-add:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+
+.fronts-meta-col:nth-child(2) h3 { color: var(--on-bg); }
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.15rem 0.3rem 0.15rem 0.7rem;
+}
+
+.chip input[type="text"] {
+  border: none;
+  background: transparent;
+  padding: 0.15rem 0;
+  width: 12rem;
+  min-width: 6rem;
+}
+
+.chip input[type="text"]:focus { box-shadow: none; }
+
+.chip-list-full { flex-direction: column; }
+
+.chip-list-full .chip { width: 100%; }
+
+.chip-list-full .chip input[type="text"] {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.cast-name-drop {
+  flex: 0 0 11rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 4px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cast-name-drop.drag-over {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.cast-name-drop .cast-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.cast-name-drop.is-linked .cast-name { color: var(--accent); }
+
+.cast-link-icon {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.cast-link-icon:hover { color: var(--accent-2); }
+
+/* Round Actor/Scene avatar -- shared by the drop-zone chip (edit form) and the cast pill (view mode) */
+
+.cast-avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-accent);
+  flex: 0 0 auto;
+}
+
+.cast-avatar-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.cast-avatar-wrap:hover .cast-avatar { border-color: var(--accent); }
+
+/* 150x150 "bubble" preview shown on hover -- pure CSS, no JS needed since the avatar's own src
+   is reused as the popup's background image. */
+.cast-avatar-preview {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: -14px;
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+  background-color: var(--surface);
+  background-size: cover;
+  background-position: center;
+  border: 2px solid var(--accent);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.cast-avatar-preview::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 14px;
+  border: 8px solid transparent;
+  border-top-color: var(--accent);
+}
+
+.cast-avatar-wrap:hover .cast-avatar-preview,
+.cast-pill:hover .cast-avatar-preview {
+  display: block;
+}
+
+/* Cast pill (view mode) */
+
+.cast-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0.7rem 0.1rem 0.15rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cast-pill.is-linked { cursor: pointer; }
+.cast-pill.is-linked:hover { border-color: var(--accent); }
+
+.cast-pill-icon {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-alt);
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+/* Cast entries are always wrapped in a .cast-pill (own border/shape), so the shared
+   bullet marker would be redundant there -- only the Stakes column keeps it. */
+.fronts-meta-col:nth-child(1) .fronts-view-list li::before { content: none; }
+
+.chip-list-full .cast-chip .cast-description {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-muted);
+  border-left: 1px solid var(--border);
+  padding-left: 0.5rem;
+  margin-left: 0.2rem;
+}
+
+.chip-remove {
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.chip-remove:hover { background: var(--danger); color: #fff; }
+
+/* Dangers */
+
+.fronts-dangers-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.fronts-dangers-header h3 { font-size: 0.95rem; }
+.fronts-dangers-hint { font-size: 0.75rem; color: var(--on-bg-muted); }
+.fronts-dangers-actions-start { margin-left: auto; }
+.fronts-dangers-actions-start + .section-add { margin-left: 0; }
+
+.fronts-dangers-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding-bottom: 0.6rem;
+  flex: 1;
+  align-items: stretch;
+}
+
+.danger-card {
+  flex: 1 1 calc((100% - 1.8rem) / 3);
+  min-width: 260px;
+  position: relative;
+  perspective: 1600px;
+}
+
+.danger-card-flip {
+  position: relative;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1), height 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.danger-card-flip.is-flipped { transform: rotateY(180deg); }
+
+.danger-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-y: auto;
+  backface-visibility: hidden;
+}
+
+/* The front face stays in normal flow so the flip container's height comes from its natural
+   content instead of a fixed number -- the back face is the one that needs to overlay it
+   (position: absolute, inset: 0) for the 3D flip to work. */
+.danger-card-front { position: relative; inset: auto; }
+
+.danger-card-back { transform: rotateY(180deg); height: fit-content; }
+
+.danger-flip-toggle {
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: calc(var(--radius) * 0.5);
+  font-size: 0.85rem;
+}
+
+.danger-flip-toggle:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
+
+.danger-copy {
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: calc(var(--radius) * 0.5);
+  font-size: 0.8rem;
+}
+
+.danger-copy:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
+
+.danger-back-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+.danger-back-heading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.danger-back-name {
+  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.danger-back-type {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.danger-back-type:empty { display: none; }
+
+.danger-back-impulse {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.danger-back-impulse .danger-impulse-label {
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.danger-back-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.5rem 0.6rem;
+}
+
+.danger-moves {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 0.6rem 0.6rem;
+}
+
+.danger-moves-title {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  margin: 0 0 0.15rem;
+}
+
+.danger-move-input {
+  border-radius: calc(var(--radius) * 0.5);
+  background: var(--surface);
+  padding: 0.3rem 0.5rem;
+  font-size: 0.82rem;
+}
+
+.fronts-form input[type="text"].danger-move-input {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.fronts-form input[type="text"].danger-move-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.danger-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+.danger-card-head-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.danger-type-row { gap: 0.3rem; }
+
+.danger-field-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.danger-type-input,
+.danger-impulse-input {
+  flex: 1;
+  min-width: 0;
+  border-radius: calc(var(--radius) * 0.5);
+  background: var(--surface);
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.danger-impulse-label {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.danger-type-picker {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.danger-type-picker summary {
+  list-style: none;
+  cursor: pointer;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: calc(var(--radius) * 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.danger-type-picker summary:hover { color: var(--accent); border-color: var(--border-accent); }
+.danger-type-picker summary::-webkit-details-marker { display: none; }
+
+.danger-type-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 20;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: min(26rem, 88vw);
+  max-height: 20rem;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.danger-type-menu-flat {
+  width: min(14rem, 88vw);
+}
+
+.type-menu-empty {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.3rem 0.4rem;
+}
+
+.type-menu-group {
+  padding-bottom: 0.3rem;
+}
+
+.type-menu-group + .type-menu-group {
+  margin-top: 0.3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.type-menu-group-label {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  padding: 0.15rem 0.3rem 0.4rem;
+}
+
+.type-menu-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  gap: 0.2rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) * 0.6);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.type-menu-option:hover { background: var(--surface-alt); border-color: var(--border-accent); }
+
+.type-menu-option-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.type-menu-option-impulse {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.danger-index-badge {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.danger-name {
+  flex: 1;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  font-family: var(--font-heading);
+  cursor: text;
+}
+
+.danger-remove {
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: calc(var(--radius) * 0.5);
+}
+
+.danger-remove:hover { color: #fff; background: var(--danger); }
+
+.danger-card-body {
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-row { display: flex; flex-direction: column; gap: 0.35rem; }
+
+/* Portent timeline */
+
+.portent-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-node {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.node-rail {
+  flex: 0 0 auto;
+  width: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node-dot {
+  position: relative;
+  margin: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 2px solid var(--border-accent);
+  background: var(--surface);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.node-dot:hover { transform: scale(1.15); }
+
+/* Real checkbox is invisible but still covers the dot for click/keyboard access */
+.node-dot-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.node-dot i {
+  font-size: 0.45rem;
+  color: var(--surface);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.timeline-node.is-done .node-dot {
+  background: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.timeline-node.is-done .node-dot i {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.node-line {
+  flex: 1;
+  width: 2px;
+  min-height: 1.4rem;
+  background: var(--border);
+}
+
+.timeline-node.is-done .node-line {
+  background: var(--accent);
+}
+
+.node-body {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-bottom: 0.5rem;
+}
+
+/* The view's node-text is a plain text line, so top-aligning it against the dot (flex-start,
+   above) lines the dot up with the first line's cap-height and lets consecutive dots/lines
+   connect seamlessly. The editor's node-text is an <input>, whose own padding/border make it
+   taller than a plain line, so the same top alignment leaves the dot sitting visibly above the
+   input's center instead. Center the row (and the remove button riding along with it) instead. */
+.fronts-edit .timeline-node { align-items: center; }
+.fronts-edit .node-body:not(.doom-body) { align-items: center; }
+
+/* Centering the row only centers rail-vs-body as whole blocks -- the rail is still taller than
+   the input (dot + connecting line vs. a single input row), so it wins that comparison and the
+   dot stays pinned to its own top edge. Nudge the dot down by roughly half that height
+   difference so it lands on the input's visual center instead. */
+.fronts-edit .node-dot:not(.doom-dot) { margin-top: 11px; }
+
+.node-text {
+  flex: 1;
+  padding: 0 0.5rem 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.timeline-node.is-done .node-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.node-remove {
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 50%;
+  font-size: 0.7rem;
+}
+
+.node-remove:hover { background: var(--danger); color: #fff; }
+
+/* Regular timeline-nodes stretch rail against body so node-line runs the full row height and
+   connects seamlessly into the next node. The doom node has no line below it (it's terminal)
+   and its body can run taller than the dot (wrapped text, or the doom picker + custom input in
+   the editor), so it gets its own row alignment: center the dot against whatever height the
+   body ends up needing, instead of pinning it to the top. */
+.timeline-node.doom-node {
+  align-items: center;
+}
+
+.doom-node .node-dot,
+.doom-dot {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--danger);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--danger);
+  font-size: 0.75rem;
+}
+
+.doom-node.is-triggered .doom-dot {
+  background: var(--danger);
+  color: #fff;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--danger) 70%, transparent);
+}
+
+.doom-body {
+  flex-direction: column;
+  align-items: stretch;
+  padding-bottom: 0;
+  gap: 0.35rem;
+}
+.doom-body select { font-weight: 600; }
+
+.portent-add {
+  align-self: flex-start;
+  border: 1px dashed var(--border-accent);
+  background: transparent;
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Footer */
+
+.fronts-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.6rem;
+}
+
+.fronts-footer button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: calc(var(--radius) * 0.6);
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fronts-footer button[type="submit"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+  box-shadow: var(--glow);
+}
+
+.fronts-open-button {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.fronts-import-button {
+  margin-top: 0.35rem;
+}
+
+/* Scrollbars */
+
+.fronts-form { scrollbar-width: thin; scrollbar-color: var(--on-bg) transparent; }
+.fronts-form ::-webkit-scrollbar { height: 8px; width: 8px; }
+.fronts-form ::-webkit-scrollbar-thumb { background: var(--on-bg); border-radius: 999px; }
+.fronts-form ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------------------------------------------------------------- */
+/* Theme: Modern (default, light + dark variants)                   */
+/* ---------------------------------------------------------------- */
+
+.fronts-form[data-theme="modern"] {
+  --radius: 10px;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius: 16px;
+  --bg: #14152c;
+  --surface: #2b2c5a;
+  --surface-alt: #34356c;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-accent: #8f89f3;
+  --text: #f3f2fb;
+  --text-muted: #a6a4cf;
+  --accent: #8f89f3;
+  --accent-2: #f2607c;
+  --danger: #ff5470;
+  --success: #3ddc97;
+  --glow: 0 4px 16px color-mix(in srgb, var(--accent) 45%, transparent);
+  --on-bg: var(--text);
+  --on-bg-muted: var(--text-muted);
+  background-image: radial-gradient(ellipse at top left, rgba(143, 137, 243, 0.22), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(242, 96, 124, 0.14), transparent 55%),
+    linear-gradient(160deg, #191a38, #0f1024);
+}
+
+.fronts-form[data-theme="modern"] .danger-card-face,
+.fronts-form[data-theme="modern"] .theme-menu,
+.fronts-form[data-theme="modern"] .chip,
+.fronts-form[data-theme="modern"] .fronts-category-toggle,
+.fronts-form[data-theme="modern"] .fronts-name-input,
+.fronts-form[data-theme="modern"] textarea,
+.fronts-form[data-theme="modern"] select {
+  box-shadow: 0 4px 14px rgba(8, 8, 24, 0.35);
+}
+
+.fronts-form[data-theme="modern"] .fronts-footer button[type="submit"] {
+  background: linear-gradient(135deg, #f6a15c, #f2607c);
+  border-color: transparent;
+}
+
+/* ---------------------------------------------------------------- */
+/* Theme: Fantasy — parchment, wood, gold                            */
+/* ---------------------------------------------------------------- */
+
+.fronts-form[data-theme="fantasy"] {
+  --radius: 6px;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'IM Fell English', serif;
+  --bg: #241a10;
+  --surface: #f1e4c2;
+  --surface-alt: #e7d6a4;
+  --border: #8a6a34;
+  --border-accent: #c9a24b;
+  --text: #2b1c10;
+  --text-muted: #6b5636;
+  --accent: #8a1f1f;
+  --accent-2: #c9a24b;
+  --danger: #6b1414;
+  --success: #3f6b2a;
+  --glow: 0 0 8px color-mix(in srgb, var(--accent-2) 60%, transparent);
+  --on-bg: #d9b86e;
+  --on-bg-muted: #ad9166;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(201, 162, 75, 0.12), transparent 55%),
+    linear-gradient(160deg, #2c2013, #1a1109);
+  border: 1px solid var(--border-accent);
+}
+
+.fronts-form[data-theme="fantasy"] .danger-card-face,
+.fronts-form[data-theme="fantasy"] .theme-menu,
+.fronts-form[data-theme="fantasy"] .fronts-category-toggle {
+  border: 2px solid var(--border-accent);
+  box-shadow: inset 0 0 0 1px rgba(43, 28, 16, 0.25);
+}
+
+.fronts-form[data-theme="fantasy"] .danger-index-badge {
+  background: var(--accent);
+  color: var(--surface-alt);
+}
+
+/* ---------------------------------------------------------------- */
+/* Theme: Cyberpunk — neon on near-black, grid backdrop              */
+/* ---------------------------------------------------------------- */
+
+.fronts-form[data-theme="cyberpunk"] {
+  --radius: 2px;
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --bg: #0c0d22;
+  --surface: rgba(28, 30, 60, 0.92);
+  --surface-alt: rgba(36, 39, 76, 0.92);
+  --border: #34386e;
+  --border-accent: #2dd4bf;
+  --text: #eef0ff;
+  --text-muted: #8d90c0;
+  --accent: #2dd4bf;
+  --accent-2: #3b82f6;
+  --danger: #ff5470;
+  --success: #2dd4bf;
+  --glow: 0 0 10px color-mix(in srgb, var(--accent) 80%, transparent);
+  --on-bg: var(--accent);
+  --on-bg-muted: var(--text-muted);
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(160deg, #12143a, #0a0b1f);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  border: 1px solid var(--border-accent);
+}
+
+.fronts-form[data-theme="cyberpunk"] h3 {
+  text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 70%, transparent);
+  text-transform: uppercase;
+}
+
+.fronts-form[data-theme="cyberpunk"] .danger-card-face {
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.08);
+}
+
+.fronts-form[data-theme="cyberpunk"] .danger-card-head {
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.18), rgba(59, 130, 246, 0.1));
+}
+
+.fronts-form[data-theme="cyberpunk"] .danger-index-badge {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0c0d22;
+}
+
+.fronts-form[data-theme="cyberpunk"] .fronts-category-toggle button.active {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* ---------------------------------------------------------------- */
+/* Theme: Old West — wanted poster, sun-bleached leather             */
+/* ---------------------------------------------------------------- */
+
+.fronts-form[data-theme="old-west"] {
+  --radius: 3px;
+  --font-heading: 'Rye', serif;
+  --font-body: 'Special Elite', monospace;
+  --bg: #2b1d10;
+  --surface: #e9d9ae;
+  --surface-alt: #ddc794;
+  --border: #8b5a2b;
+  --border-accent: #a0522d;
+  --text: #3b2a17;
+  --text-muted: #6e5636;
+  --accent: #8b4513;
+  --accent-2: #a0522d;
+  --danger: #7a1f1f;
+  --success: #4a5a2a;
+  --glow: none;
+  --on-bg: #d9a86a;
+  --on-bg-muted: #b98f5e;
+  background-image:
+    radial-gradient(ellipse at center, rgba(160, 82, 45, 0.15), transparent 70%),
+    linear-gradient(160deg, #3a2716, #201409);
+  border: 3px double var(--accent);
+}
+
+.fronts-form[data-theme="old-west"] h3 {
+  letter-spacing: 0.04em;
+}
+
+.fronts-form[data-theme="old-west"] .danger-card-face {
+  border: 2px solid var(--border);
+  box-shadow: inset 0 0 0 4px rgba(58, 39, 22, 0.15);
+}
+
+.fronts-form[data-theme="old-west"] .danger-card-head {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--surface-alt),
+    var(--surface-alt) 10px,
+    var(--surface) 10px,
+    var(--surface) 20px
+  );
+}
+
+.fronts-form[data-theme="old-west"] .fronts-category-toggle,
+.fronts-form[data-theme="old-west"] .theme-menu {
+  border: 2px solid var(--border);
+}
+
+.fronts-form[data-theme="old-west"] .node-dot,
+.fronts-form[data-theme="old-west"] .doom-dot {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.fronts-form[data-theme="old-west"] .node-dot:hover {
+  transform: rotate(45deg) scale(1.15);
+}
+
+.fronts-form[data-theme="old-west"] .doom-dot i { transform: rotate(-45deg); }
+
+.fronts-form[data-theme="old-west"] .node-dot i { transform: rotate(-45deg) scale(0.4); }
+.fronts-form[data-theme="old-west"] .timeline-node.is-done .node-dot i { transform: rotate(-45deg) scale(1); }
+
+/* ---------------------------------------------------------------- */
+/* Theme: Classic — traditional B&W RPG playbook sheet              */
+/* ---------------------------------------------------------------- */
+
+.fronts-form[data-theme="classic"] {
+  --radius: 0px; /* Sharp corners for a printed paper feel */
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  
+  /* Pure Black & White Palette */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #ffffff;
+  --border: #000000;
+  --border-accent: #000000;
+  --text: #000000;
+  --text-muted: #555555;
+  --accent: #000000;
+  --accent-2: #000000;
+  --danger: #000000;
+  --success: #000000;
+  --glow: none;
+  --on-bg: #000000;
+  --on-bg-muted: #555555;
+  
+  background-image: none;
+  background-color: var(--bg);
+  border: 2px solid #000000;
+}
+
+/* Heavy block headers mimicking the CAST, STAKES, and DANGER banners */
+.fronts-form[data-theme="classic"] h3 {
+  background: #000000;
+  color: #ffffff;
+  padding: 0.35rem 0.6rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border-radius: 0;
+  margin-bottom: 0.5rem;
+}
+
+/* Fix header button visibility against the black background */
+.fronts-form[data-theme="classic"] h3 .section-add {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.fronts-form[data-theme="classic"] h3 .section-add:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Danger cards as sharp, stark outlined boxes */
+.fronts-form[data-theme="classic"] .danger-card-face {
+  border: 2px solid #000000;
+  box-shadow: none;
+}
+
+.fronts-form[data-theme="classic"] .danger-card-head {
+  background: #ffffff;
+  border-bottom: 2px solid #000000;
+}
+
+.fronts-form[data-theme="classic"] .danger-index-badge {
+  background: #000000;
+  color: #ffffff;
+  border-radius: 0;
+}
+
+/* Underlined inputs instead of pill shapes for the traditional fill-in-the-blank look */
+.fronts-form[data-theme="classic"] input[type="text"],
+.fronts-form[data-theme="classic"] .cast-name-drop,
+.fronts-form[data-theme="classic"] .chip {
+  border: none;
+  border-bottom: 1px solid #000000;
+  border-radius: 0;
+  background: transparent;
+}
+
+.fronts-form[data-theme="classic"] .chip {
+  padding-left: 0;
+}
+
+/* Square checkboxes instead of round dots for Grim Portents */
+.fronts-form[data-theme="classic"] .node-dot,
+.fronts-form[data-theme="classic"] .doom-dot {
+  border-radius: 0;
+  border: 2px solid #000000;
+  background: #ffffff;
+}
+
+/* Solid line for the portent timeline */
+.fronts-form[data-theme="classic"] .node-line {
+  background: #000000;
+}
+
+/* Active states for checkboxes */
+.fronts-form[data-theme="classic"] .doom-dot i {
+  color: #000000;
+}
+
+.fronts-form[data-theme="classic"] .timeline-node.is-triggered .doom-dot,
+.fronts-form[data-theme="classic"] .timeline-node.is-done .node-dot {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Square off and high-contrast toggle/menu elements */
+.fronts-form[data-theme="classic"] .fronts-category-toggle,
+.fronts-form[data-theme="classic"] .theme-menu {
+  border: 2px solid #000000;
+  border-radius: 0;
+}
+
+.fronts-form[data-theme="classic"] .fronts-category-toggle button {
+  border-radius: 0;
+}
+
+.fronts-form[data-theme="classic"] .fronts-category-toggle button.active {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* Clean up footer buttons */
+.fronts-form[data-theme="classic"] .fronts-footer button {
+  border-radius: 0;
+  border: 2px solid #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+.fronts-form[data-theme="classic"] .fronts-footer button[type="submit"]:hover {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Responsive                                                        */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .fronts-meta-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------- */
+/* Journal page content — rendered inside a normal JournalEntryPage, */
+/* not inside .fronts-form, so it inherits the sheet's own theming.  */
+/* ---------------------------------------------------------------- */
+
+.fronts-journal-category {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.fronts-journal-parent { font-size: 0.95em; }
+
+.fronts-journal-cast,
+.fronts-journal-stakes,
+.fronts-journal-linked {
+  padding-left: 1.2em;
+}
+
+.fronts-journal-dangers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 2rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .fronts-journal-dangers { grid-template-columns: 1fr; }
+}
+
+.fronts-journal-danger {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  padding: 0.6em 0.8em;
+  margin-bottom: 1.2rem;
+  break-inside: avoid;
+}
+
+.fronts-journal-danger h3 { margin-top: 0; }
+
+.fronts-journal-danger-type {
+  margin: -0.4em 0 0.4em;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.fronts-journal-danger-heading {
+  margin-bottom: 0.2em;
+  font-weight: bold;
+}
+
+.fronts-journal-portents {
+  padding-left: 1.2em;
+  margin-top: 0;
+}
+
+.fronts-journal-portents li.is-done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.fronts-journal-empty { opacity: 0.65; font-style: italic; }
+
+.fronts-journal-danger-moves { margin-bottom: 1.4rem; }
+
+.fronts-journal-moves-list { padding-left: 1.2em; }
+
+/* ---------------------------------------------------------------- */
+/* View mode — read-only display, plain text instead of form fields */
+/* ---------------------------------------------------------------- */
+
+.fronts-view-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  overflow-wrap: break-word;
+  color: var(--on-bg);
+}
+
+.fronts-category-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--on-bg-muted);
+  letter-spacing: 0.03em;
+}
+
+.fronts-view-link {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0;
+  color: var(--on-bg);
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+
+.fronts-view-link:hover { text-decoration: underline; }
+
+.fronts-view-description {
+  margin: 0;
+  color: var(--on-bg-muted);
+  font-size: 0.9rem;
+}
+
+.fronts-view-list {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+}
+
+.fronts-view-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.15rem 0;
+  color: var(--on-bg);
+}
+
+.fronts-view-list li::before {
+  content: "";
+  flex: 0 0 auto;
+  align-self: center;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--on-bg);
+  transform: rotate(45deg);
+}
+
+/* Match the stakes column's heading (see .fronts-meta-col:nth-child(2) h3) so its
+   bullets read as a distinct group from cast's, without falling back to --accent/--accent-2
+   (those are tuned for text on --surface, not directly on --bg, and go low-contrast in
+   parchment-on-dark themes like fantasy/old-west). */
+.fronts-meta-col:nth-child(2) .fronts-view-list li::before { background: var(--on-bg-muted); }
+
+.fronts-view-empty { opacity: 0.65; font-style: italic; }
+.fronts-view-list li.fronts-view-empty::before { content: none; }
+
+.danger-view-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  overflow-wrap: break-word;
+}
+
+.danger-view-type {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.danger-view-impulse {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.danger-view-impulse .danger-impulse-label {
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.danger-move-view {
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.82rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.danger-move-view:last-child { border-bottom: none; }
+
+.fronts-linked-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.fronts-linked-label {
+  font-weight: 800;
+  font-family: var(--font-heading);
+  color: var(--on-bg);
+  text-transform: uppercase;
+}
+
+.fronts-linked-sep { color: var(--on-bg-muted); }
+
+.fronts-view .node-dot { padding: 0; }

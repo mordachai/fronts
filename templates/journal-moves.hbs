@@ -1,0 +1,15 @@
+<section class="fronts-journal fronts-journal-moves">
+  {{#each dangers}}
+  <div class="fronts-journal-danger-moves">
+    <h2>{{this.number}}. {{this.name}}</h2>
+    {{#if this.typeLabel}}<p class="fronts-journal-danger-type">{{this.typeLabel}}</p>{{/if}}
+    <ul class="fronts-journal-moves-list">
+      {{#each this.moves}}
+      {{#if this}}
+      <li>{{this}}</li>
+      {{/if}}
+      {{/each}}
+    </ul>
+  </div>
+  {{/each}}
+</section>

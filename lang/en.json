@@ -1,0 +1,228 @@
+{
+  "FRONTS": {
+    "Action": {
+      "New": "Fronts",
+      "Import": "Import Front",
+      "Edit": "Edit Front",
+      "View": "View Front"
+    },
+    "App": {
+      "Title": "Front Sheet",
+      "ViewTitle": "Front"
+    },
+    "Category": {
+      "campaign": "Campaign",
+      "adventure": "Adventure"
+    },
+    "Theme": {
+      "fantasy": "Fantasy",
+      "cyberpunk": "Cyberpunk",
+      "modern": "Modern",
+      "old-west": "Old West",
+      "classic": "Classic",
+      "SwitchTitle": "Choose theme"
+    },
+    "Field": {
+      "NamePlaceholder": "Front name — e.g. The Opening of the White Gate",
+      "DescriptionPlaceholder": "A few words to remember what the front is about"
+    },
+    "Section": {
+      "Cast": { "Title": "Cast", "Add": "Add to cast" },
+      "Stakes": { "Title": "Stakes", "Add": "Add question" },
+      "Dangers": { "Title": "Dangers", "Hint": "2 or 3 dangers, each leading to an impending doom", "Add": "Add danger" },
+      "ParentFront": { "Label": "Campaign Front", "None": "— None —" },
+      "LinkedAdventures": { "Label": "Adventure Fronts" }
+    },
+    "Cast": {
+      "NamePlaceholder": "NPC or group name",
+      "DescriptionPlaceholder": "Brief description",
+      "Remove": "Remove",
+      "DropHint": "Drag an Actor or Scene here to link it",
+      "OpenLinked": "Open linked sheet"
+    },
+    "Stakes": {
+      "Placeholder": "A concrete question about what's at stake",
+      "Remove": "Remove"
+    },
+    "Danger": {
+      "NamePlaceholder": "Danger name",
+      "TypePlaceholder": "Danger type",
+      "PickCategoryTitle": "Choose type (category)",
+      "PickMoveTitle": "Choose a move tied to the type",
+      "PickCategoryFirst": "Choose a type first",
+      "ImpulseLabel": "Impulse:",
+      "ImpulsePlaceholder": "Filled in when you choose a move",
+      "FlipToMoves": "See GM Moves",
+      "FlipToFront": "See Danger",
+      "Remove": "Remove danger",
+      "Copy": "Copy danger",
+      "Paste": "Paste danger",
+      "MovesTitle": "Moves:",
+      "Portent": {
+        "Placeholder": "Grim portent",
+        "Add": "Grim Portent",
+        "MarkTitle": "Mark portent as having occurred",
+        "Remove": "Remove"
+      },
+      "Doom": {
+        "Placeholder": "— Impending Doom —",
+        "Custom": "Custom…",
+        "CustomPlaceholder": "Custom doom"
+      }
+    },
+    "Footer": {
+      "Cancel": "Cancel",
+      "Save": "Save",
+      "Edit": "Edit",
+      "View": "View"
+    },
+    "DangerCategory": {
+      "ambitious-organizations": { "label": "Ambitious Organizations" },
+      "planar-forces": { "label": "Planar Forces" },
+      "arcane-enemies": { "label": "Arcane Enemies" },
+      "hordes": { "label": "Hordes" },
+      "cursed-places": { "label": "Cursed Places" }
+    },
+    "DangerType": {
+      "deviant-good": { "name": "Deviant Good", "impulse": "to do what's \"right\" regardless of the cost" },
+      "thieves-guild": { "name": "Thieves' Guild", "impulse": "to take through subterfuge" },
+      "cult": { "name": "Cult", "impulse": "to infest from within" },
+      "religious-organization": { "name": "Religious Organization", "impulse": "to establish and follow doctrines" },
+      "corrupt-government": { "name": "Corrupt Government", "impulse": "to maintain the status quo" },
+      "cabal": { "name": "Cabal", "impulse": "to absorb those in power, to grow" },
+
+      "god": { "name": "God", "impulse": "to gather followers" },
+      "demon-prince": { "name": "Demon Prince", "impulse": "to open the gates of Hell" },
+      "elemental-lord": { "name": "Elemental Lord", "impulse": "to unmake creation into its most basic parts" },
+      "force-of-chaos": { "name": "Force of Chaos", "impulse": "to destroy any semblance of order" },
+      "choir-of-angels": { "name": "Choir of Angels", "impulse": "to judge" },
+      "construct-of-order": { "name": "Construct of Order", "impulse": "to eliminate any perceptible disorder" },
+
+      "lords-of-the-undead": { "name": "Lords of the Undead", "impulse": "to seek true immortality" },
+      "power-mad-wizards": { "name": "Power-Mad Wizards", "impulse": "to seek magical power" },
+      "sentient-artifact": { "name": "Sentient Artifact", "impulse": "to find a worthy bearer" },
+      "ancestral-curse": { "name": "Ancestral Curse", "impulse": "to bind" },
+      "the-chosen-one": { "name": "The Chosen One", "impulse": "to fulfill or grow bitter over their destiny" },
+      "dragon": { "name": "Dragon", "impulse": "to gather gold and jewels, protect its brood" },
+
+      "nomadic-barbarians": { "name": "Nomadic Barbarians", "impulse": "to grow stronger, to make their enemies flee" },
+      "humanoid-creatures": { "name": "Humanoid Creatures", "impulse": "to grow, multiply and consume" },
+      "underworld-dwellers": { "name": "Underworld Dwellers", "impulse": "to defend their warrens from outsiders" },
+      "undead-plague": { "name": "Undead Plague", "impulse": "to spread" },
+
+      "abandoned-tower": { "name": "Abandoned Tower", "impulse": "to attract the weak-willed" },
+      "blighted-land": { "name": "Blighted Land", "impulse": "to breed evil" },
+      "elemental-vortex": { "name": "Elemental Vortex", "impulse": "to grow, to tear reality apart" },
+      "portal-of-darkness": { "name": "Portal of Darkness", "impulse": "to expel demons" },
+      "shadowlands": { "name": "Shadowlands", "impulse": "to corrupt or consume the living" },
+      "place-of-power": { "name": "Place of Power", "impulse": "to be controlled or tamed" }
+    },
+    "DangerMoves": {
+      "ambitious-organizations": {
+        "0": "Attack someone through stealthy means (kidnappings, etc.)",
+        "1": "Attack someone directly (with a gang or a lone attacker)",
+        "2": "Absorb or bribe someone important (an ally, perhaps)",
+        "3": "Influence a powerful institution (change a law, manipulate a doctrine)",
+        "4": "Establish a new command (within the organization)",
+        "5": "Seize territories or resources",
+        "6": "Negotiate a pact",
+        "7": "Observe a potential opponent in detail"
+      },
+      "planar-forces": {
+        "0": "Change an organization (corrupt or infiltrate through influence)",
+        "1": "Grant prophetic dreams",
+        "2": "Curse an enemy",
+        "3": "Extract a promise in exchange for a boon",
+        "4": "Attack indirectly, through intermediaries",
+        "5": "Attack directly, in rare moments when the stars align just right",
+        "6": "Nurture enmities with other similar powers",
+        "7": "Expose someone to a truth, wanted or unwanted"
+      },
+      "arcane-enemies": {
+        "0": "Learn forbidden knowledge",
+        "1": "Cast a spell across time and space",
+        "2": "Attack an enemy with magic, directly or not",
+        "3": "Spy on someone through a scrying spell",
+        "4": "Recruit a follower",
+        "5": "Tempt someone with promises",
+        "6": "Demand a sacrifice"
+      },
+      "hordes": {
+        "0": "Attack a bastion of civilization",
+        "1": "Embrace internal chaos",
+        "2": "Suddenly change direction",
+        "3": "Overwhelm a lesser force",
+        "4": "Make a show of dominance",
+        "5": "Abandon the old home, seek a new one",
+        "6": "Grow in size through multiplication or conquest",
+        "7": "Appoint a champion",
+        "8": "Declare war and act on that declaration in hesitation or deliberation"
+      },
+      "cursed-places": {
+        "0": "Spew forth a minor demon",
+        "1": "Spread to an adjacent place",
+        "2": "Lure someone in",
+        "3": "Increase its intensity or depth",
+        "4": "Leave lingering effects on inhabitants or visitors",
+        "5": "Hide something",
+        "6": "Offer power",
+        "7": "Reduce or increase the effects of spells",
+        "8": "Confuse or obscure the truth or the way",
+        "9": "Corrupt some natural law"
+      }
+    },
+    "Doom": {
+      "tyranny": { "name": "Tyranny", "description": "of the strong over the weak, or of the few over the many" },
+      "pestilence": { "name": "Pestilence", "description": "disease spreading, the end of well-being" },
+      "destruction": { "name": "Destruction", "description": "apocalypse, ruin and devastation" },
+      "usurpation": { "name": "Usurpation", "description": "the chain of order unravels, someone is removed from their rightful place" },
+      "impoverishment": { "name": "Impoverishment", "description": "enslavement, the abandonment of goodness and what is right" },
+      "rampant-chaos": { "name": "Rampant Chaos", "description": "the laws of reality, society, or any order, are dissolved" }
+    },
+    "Journal": {
+      "FolderName": "Fronts",
+      "MovesSuffix": "Moves",
+      "Section": {
+        "Description": "Description",
+        "Cast": "Cast",
+        "Stakes": "Stakes",
+        "Dangers": "Dangers",
+        "Impulse": "Impulse",
+        "Portents": "Grim Portents",
+        "Doom": "Impending Doom",
+        "Moves": "GM Moves",
+        "ParentFront": "Campaign Front",
+        "LinkedAdventures": "Linked Adventure Fronts"
+      },
+      "NoneOccurred": "(none occurred yet)",
+      "NoLinkedAdventures": "(no adventure fronts linked yet)"
+    },
+    "Notify": {
+      "SaveSuccess": "Front \"{name}\" saved.",
+      "NameRequired": "Give the Front a name before saving.",
+      "CopySuccess": "Danger copied.",
+      "PasteSuccess": "Danger pasted.",
+      "PasteFailure": "No danger found in clipboard.",
+      "ImportSuccess": "Imported {count} Front(s).",
+      "ImportSkipped": "Skipped {count} file(s) already present in this world.",
+      "ImportParseFailure": "Could not read \"{file}\".",
+      "ImportNotAFront": "\"{file}\" is not a Front export.",
+      "ImportNoFrontsFound": "No Fronts found in \"{file}\".",
+      "ImportUnsupportedType": "\"{file}\" is not a supported file type (.json, .md, .pdf).",
+      "SaveFailure": "Could not save Front \"{name}\".",
+      "ImportSaveFailure": "Could not import \"{file}\".",
+      "ImportLayoutWarning": "Imported Front(s) from \"{file}\" but the PDF layout looked different than expected — please double-check Dangers and Portents."
+    },
+    "Settings": {
+      "Theme": {
+        "name": "Default Front Sheet Theme",
+        "hint": "Visual theme used when opening the Front sheet.",
+        "fantasy": "Fantasy",
+        "cyberpunk": "Cyberpunk",
+        "modern": "Modern",
+        "old-west": "Old West",
+        "classic": "Classic"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "fronts",
+  "title": "Journal Fronts",
+  "description": "Create Adventure Fronts and Campaign Fronts directly inside Foundry Journal Entries. System-agnostic — works with Dungeon World or any other system.",
+  "version": "0.2.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/fronts.js"
+  ],
+  "styles": [
+    "styles/fronts.css"
+  ],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }
+  ],
+  "authors": [
+    {
+      "name": "Gus",
+      "discord": "gus4294",
+      "url": "https://github.com/mordachai"
+    }
+  ],
+  "url": "https://github.com/mordachai/fronts",
+  "manifest": "https://github.com/mordachai/fronts/releases/latest/download/module.json",
+  "download": "https://github.com/mordachai/fronts/releases/download/v0.2.0/module.zip"
+}
