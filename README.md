@@ -2,6 +2,8 @@
 
 Create **Adventure Fronts** and **Campaign Fronts** right inside Foundry Journal Entries. The idea comes from Dungeon World, but the module itself is **system-agnostic** — it doesn't touch any system's rules, so you can bring the concept of Fronts into any game to keep your world moving with its own agenda, even when the players aren't looking.
 
+<img width="950"  alt="image" src="https://github.com/user-attachments/assets/d0549614-8e69-47bf-826d-535f7320b981" />
+
 ### What you get
 
 - **Two Front types.** Campaign Fronts hold the big picture; Adventure Fronts can link to a Campaign Front, and each Campaign Front automatically keeps a live list of its linked Adventures.
@@ -11,9 +13,13 @@ Create **Adventure Fronts** and **Campaign Fronts** right inside Foundry Journal
 - **It's a real Journal Entry.** Every Front gets an Overview page (a readable narrative summary you can also hand-edit) and a Moves page for GM reference — so it's there in your Journal directory like anything else, shareable, exportable, backed up with your world.
 - **Import what you already have.** Bring Fronts in from a JSON export, a simple Markdown convention, or straight from the classic fillable Dungeon World Fronts worksheet PDF.
 
+---
+
 ### Requirements
 
 - Foundry VTT v14. No dependent game system — works with anything.
+
+---
 
 ### Installation
 
