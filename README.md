@@ -9,9 +9,11 @@ Create **Adventure Fronts** and **Campaign Fronts** right inside Foundry Journal
 - **Two Front types.** Campaign Fronts hold the big picture; Adventure Fronts can link to a Campaign Front, and each Campaign Front automatically keeps a live list of its linked Adventures.
 - **Danger cards.** Each Danger has a name, a type and impulse (pick from built-in Dungeon World categories or write your own), a set of GM moves, Grim Portents you can check off as they happen, and an Impending Doom. Cards flip to show their moves at the table.
 - **Cast tied to your world.** Drag an Actor or a Scene straight onto a cast slot to link it — its portrait/token art comes along for the ride.
-- **Five visual themes** — fantasy, cyberpunk, modern, old west, classic — pick one per Front, right from the sheet.
 - **It's a real Journal Entry.** Every Front gets an Overview page (a readable narrative summary you can also hand-edit) and a Moves page for GM reference — so it's there in your Journal directory like anything else, shareable, exportable, backed up with your world.
 - **Import what you already have.** Bring Fronts in from a JSON export, a simple Markdown convention, or straight from the classic fillable Dungeon World Fronts worksheet PDF.
+- **Five visual themes** — fantasy, cyberpunk, modern, old west, classic — pick one per Front, right from the sheet.
+
+<img width="950" alt="image" src="https://github.com/user-attachments/assets/6dd0fd32-cec3-4f93-82b1-a19e0200709e" />
 
 ---
 
