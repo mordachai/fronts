@@ -1,3 +1,6 @@
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W01A1ZN1)
+
+![Foundry v14](https://img.shields.io/badge/foundry-v14-blue?style=for-the-badge)  ![Github All Releases](https://img.shields.io/github/downloads/mordachai/fronts/total.svg?style=for-the-badge) ![GitHub Release](https://img.shields.io/github/v/release/mordachai/fronts?display_name=tag&style=for-the-badge&label=Current%20version)
 # Journal Fronts
 
 Create **Adventure Fronts** and **Campaign Fronts** right inside Foundry Journal Entries. The idea comes from Dungeon World, but the module itself is **system-agnostic** — it doesn't touch any system's rules, so you can bring the concept of Fronts into any game to keep your world moving with its own agenda, even when the players aren't looking.
