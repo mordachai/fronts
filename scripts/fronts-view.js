@@ -135,7 +135,7 @@ export class FrontsView extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onOpenLinked(_event, target) {
     const journalId = target.dataset.journalId;
     this.close();
-    game.fronts.openView(journalId);
+    game.journalFronts.view(journalId);
   }
 
   static async #onOpenCastLink(_event, target) {
@@ -148,6 +148,6 @@ export class FrontsView extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onEditFront() {
     const journalId = this.formState.journalId;
     this.close();
-    game.fronts.openEditor(journalId);
+    game.journalFronts.edit(journalId);
   }
 }

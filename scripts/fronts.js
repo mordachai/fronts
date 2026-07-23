@@ -27,10 +27,11 @@ Hooks.once("init", () => {
     default: "fantasy"
   });
 
-  game.fronts = {
+  game.journalFronts = {
     open: () => new FrontsForm().render(true),
-    openEditor: openFrontEditor,
-    openView: openFrontView,
+    edit: openFrontEditor,
+    view: openFrontView,
+    import: importFrontFiles,
     _dangerClipboard: null
   };
 });
@@ -46,7 +47,7 @@ Hooks.on("renderJournalDirectory", (_app, html) => {
     button.type = "button";
     button.className = "fronts-open-button";
     button.innerHTML = `<i class="fas fa-scroll"></i> ${game.i18n.localize("FRONTS.Action.New")}`;
-    button.addEventListener("click", () => game.fronts.open());
+    button.addEventListener("click", () => game.journalFronts.open());
     footer.appendChild(button);
   }
 

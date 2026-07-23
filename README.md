@@ -38,3 +38,18 @@ https://github.com/mordachai/fronts/releases/latest/download/module.json
 
 - In the Journal Directory, use the **Fronts** button to start a new Front, or **Import Front** to bring in JSON/Markdown/PDF files.
 - Right-click any Journal Entry that's a Front for **View Front** / **Edit Front**, or use the pencil icon in its own sheet header.
+
+---
+
+### API
+
+Other modules/macros can drive Fronts through `game.journalFronts`:
+
+```js
+game.journalFronts.open();               // open the editor for a new, blank Front
+game.journalFronts.edit(journalId);      // open the editor for an existing Front
+game.journalFronts.view(journalId);      // open the read-only view for a Front
+game.journalFronts.import(files);        // import Fronts from a FileList/File[] (.json, .md, .pdf)
+```
+
+`journalId` is the id of the `JournalEntry` backing the Front. `import()` returns a Promise resolving to `{ imported, skipped }`.

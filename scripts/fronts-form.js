@@ -223,7 +223,7 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!saved) return;
     const journalId = this.formState.journalId;
     this.close();
-    game.fronts.openView(journalId);
+    game.journalFronts.view(journalId);
   }
 
   static #onSetTheme(_event, target) {
@@ -281,7 +281,7 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onCopyDanger(_event, target) {
     const index = Number(target.dataset.dangerIndex);
     const danger = foundry.utils.deepClone(this.formState.dangers[index]);
-    game.fronts._dangerClipboard = danger;
+    game.journalFronts._dangerClipboard = danger;
     try {
       navigator.clipboard?.writeText(JSON.stringify({ type: "fronts-danger", danger }));
     } catch (err) {
@@ -291,7 +291,7 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onPasteDanger() {
-    let danger = game.fronts._dangerClipboard ?? null;
+    let danger = game.journalFronts._dangerClipboard ?? null;
     if (!danger) {
       try {
         const parsed = JSON.parse(await navigator.clipboard.readText());
