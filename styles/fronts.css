@@ -34,6 +34,8 @@
   font-family: var(--font-body);
   border-radius: var(--radius);
   line-height: 1.3;
+  /* Positioning root for .fronts-menu-floating -- see fronts-form.js#onTypePickerToggle. */
+  position: relative;
 }
 
 .fronts-form * {
@@ -693,6 +695,18 @@
   width: min(14rem, 88vw);
 }
 
+/* Card faces clip overflow (`overflow-y: auto`) and the card itself sets `perspective`
+   for the flip animation, which traps absolutely-positioned children inside its bounds.
+   When a picker opens, JS detaches its menu to the app root and switches it to this
+   fixed-position mode so the options list floats above every card instead of being cut off. */
+.fronts-danger-type-menu.fronts-menu-floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  z-index: 1000;
+}
+
 .fronts-type-menu-empty {
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -760,7 +774,7 @@
   color: var(--surface);
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -834,6 +848,60 @@
 
 .fronts-node-dot:hover { transform: scale(1.15); }
 
+.fronts-node-grip {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.55rem;
+  cursor: grab;
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+.fronts-node-grip:hover { opacity: 1; }
+.fronts-node-grip:active { cursor: grabbing; }
+
+/* Dragging a node over another one pushes that node down (drop-after) or up (drop-before) to
+   open a visual gap at the exact spot the dragged portent will land when dropped, marked with
+   an accent line centered in that gap. position:relative anchors the pseudo-element to this
+   node specifically, so the line moves with it rather than sitting at a fixed page position. */
+.fronts-timeline-node {
+  position: relative;
+  transition: margin 0.15s ease;
+}
+
+.fronts-timeline-node.fronts-portent-drop-before { margin-top: 1.75rem; }
+.fronts-timeline-node.fronts-portent-drop-after { margin-bottom: 1.75rem; }
+
+.fronts-timeline-node.fronts-portent-drop-before::before,
+.fronts-timeline-node.fronts-portent-drop-after::after {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  right: 0.1rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: var(--glow);
+  pointer-events: none;
+}
+
+.fronts-timeline-node.fronts-portent-drop-before::before { top: -0.95rem; }
+.fronts-timeline-node.fronts-portent-drop-after::after { bottom: -0.95rem; }
+
+/* Outlines the full hit-test box of whichever node is currently the drop target, so the boundary
+   the dragover handler is actually reading top/bottom-half off of is visible, not just implied. */
+.fronts-timeline-node.fronts-portent-drop-target {
+  outline: 1px dashed var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.fronts-timeline-node.fronts-portent-dragging { opacity: 0.4; }
+
 /* Real checkbox is invisible but still covers the dot for click/keyboard access */
 .fronts-node-dot-input {
   position: absolute;
@@ -869,8 +937,21 @@
   background: var(--border);
 }
 
+/* The connector only reads as a timeline in the read-only view. In edit mode each row is being
+   individually dragged/reordered, so a line implying a fixed sequential chain fights the "these
+   are independently movable" affordance -- drop it there and let the rail be just the dot. */
+.fronts-edit .fronts-node-line { display: none; }
+
 .fronts-timeline-node.fronts-is-done .fronts-node-line {
   background: var(--accent);
+}
+
+.fronts-edit .fronts-node-body {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-bottom: 0;
 }
 
 .fronts-node-body {
@@ -893,7 +974,7 @@
    the input (dot + connecting line vs. a single input row), so it wins that comparison and the
    dot stays pinned to its own top edge. Nudge the dot down by roughly half that height
    difference so it lands on the input's visual center instead. */
-.fronts-edit .fronts-node-dot:not(.fronts-doom-dot) { margin-top: 11px; }
+.fronts-edit .fronts-node-dot:not(.fronts-doom-dot) { margin-top: 0px; }
 
 .fronts-node-text {
   flex: 1;
@@ -1057,6 +1138,12 @@
   border-color: transparent;
 }
 
+/* Inter's digits sit slightly high once centered by flex align-items against this badge's
+   1.3 inherited line-height -- nudge them down a touch to land on true optical center. */
+.fronts-form[data-theme="modern"] .fronts-danger-index-badge {
+  padding-top: 0.1rem;
+}
+
 /* ---------------------------------------------------------------- */
 /* Theme: Fantasy — parchment, wood, gold                            */
 /* ---------------------------------------------------------------- */
@@ -1097,6 +1184,18 @@
   color: var(--surface-alt);
 }
 
+/* IM Fell English has a small x-height next to Inter, so plain text fields read noticeably
+   smaller here at the same declared size -- bump the ones that don't already set their own
+   font-size (the title input, portent text, and a couple of pickers keep their own tuned sizes). */
+.fronts-form[data-theme="fantasy"] .fronts-desc-input,
+.fronts-form[data-theme="fantasy"] .fronts-danger-name,
+.fronts-form[data-theme="fantasy"] .fronts-cast-name,
+.fronts-form[data-theme="fantasy"] .fronts-cast-description,
+.fronts-form[data-theme="fantasy"] .fronts-chip:not(.fronts-cast-chip) input[type="text"],
+.fronts-form[data-theme="fantasy"] .fronts-node-text {
+  font-size: 1.15em;
+}
+
 /* ---------------------------------------------------------------- */
 /* Theme: Cyberpunk — neon on near-black, grid backdrop              */
 /* ---------------------------------------------------------------- */
@@ -1111,7 +1210,7 @@
   --border: #34386e;
   --border-accent: #2dd4bf;
   --text: #eef0ff;
-  --text-muted: #8d90c0;
+  --text-muted: #adbbd7;
   --accent: #2dd4bf;
   --accent-2: #3b82f6;
   --danger: #ff5470;
@@ -1144,10 +1243,24 @@
 .fronts-form[data-theme="cyberpunk"] .fronts-danger-index-badge {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #0c0d22;
+  /* Orbitron's tall, geometric digits sit high once centered by flex align-items -- nudge down. */
+  padding-top: 0.15rem;
 }
 
 .fronts-form[data-theme="cyberpunk"] .fronts-category-toggle button.fronts-active {
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* Rajdhani has a small x-height next to Inter, so plain text fields read noticeably smaller here
+   at the same declared size -- bump the ones that don't already set their own font-size (the
+   title input, portent text, and a couple of pickers keep their own tuned sizes). */
+.fronts-form[data-theme="cyberpunk"] .fronts-desc-input,
+.fronts-form[data-theme="cyberpunk"] .fronts-danger-name,
+.fronts-form[data-theme="cyberpunk"] .fronts-cast-name,
+.fronts-form[data-theme="cyberpunk"] .fronts-cast-description,
+.fronts-form[data-theme="cyberpunk"] .fronts-chip:not(.fronts-cast-chip) input[type="text"],
+.fronts-form[data-theme="cyberpunk"] .fronts-node-text {
+  font-size: 1.1em;
 }
 
 /* ---------------------------------------------------------------- */
@@ -1195,6 +1308,12 @@
     var(--surface) 10px,
     var(--surface) 20px
   );
+}
+
+/* Rye's heavy slab digits sit high once centered by flex align-items against this badge --
+   nudge them down to true optical center. */
+.fronts-form[data-theme="old-west"] .fronts-danger-index-badge {
+  padding-top: 0.2rem;
 }
 
 .fronts-form[data-theme="old-west"] .fronts-category-toggle,

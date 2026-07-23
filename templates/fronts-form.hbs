@@ -187,7 +187,11 @@
       <div class="fronts-danger-card-body">
         <div class="fronts-portent-timeline">
           {{#each danger.portents as |portent pIndex|}}
-          <div class="fronts-timeline-node {{#if portent.done}}fronts-is-done{{/if}}">
+          <div class="fronts-timeline-node {{#if portent.done}}fronts-is-done{{/if}}" data-danger-index="{{dIndex}}"
+            data-index="{{pIndex}}">
+            <span class="fronts-node-grip" draggable="true" title="{{localize "FRONTS.Danger.Portent.Reorder"}}">
+              <i class="fas fa-grip-lines-vertical"></i>
+            </span>
             <div class="fronts-node-rail">
               <label class="fronts-node-dot" title="{{localize "FRONTS.Danger.Portent.MarkTitle"}}">
                 <input type="checkbox" class="fronts-node-dot-input"

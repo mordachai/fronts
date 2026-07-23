@@ -17,6 +17,18 @@ function currentTheme(id) {
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
+  #draggedPortent = null;
+  #dragOverNode = null;
+  #dragOverBefore = null;
+  // Snapshotted once at dragstart (before any indicator margin/outline touches the DOM) so
+  // dragover math always compares against the list's original layout, never against a target
+  // node's own rect after its drop-indicator margin has already shifted it.
+  #portentDragNodes = null;
+  #portentDragTimeline = null;
+  // Keyed by the <details> picker element so a "toggle" close can find its menu again even
+  // after an open moved that menu out to the app root (see #onTypePickerToggle).
+  #dangerTypeMenus = new WeakMap();
+
   constructor(options = {}) {
     super(options);
     this.formState = (options.journalId && loadFrontState(options.journalId)) || defaultState();
@@ -118,6 +130,68 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
       zone.addEventListener("dragleave", this.#onCastDragLeave.bind(this));
       zone.addEventListener("drop", this.#onCastDrop.bind(this));
     }
+    for (const node of this.element.querySelectorAll(".fronts-timeline-node[data-danger-index]")) {
+      node.querySelector(".fronts-node-grip")?.addEventListener("dragstart", this.#onPortentDragStart.bind(this));
+      node.querySelector(".fronts-node-grip")?.addEventListener("dragend", this.#onPortentDragEnd.bind(this));
+    }
+    // Listening on the whole timeline (rather than per-node) means dragover events bubbling up
+    // from the doom node, or from any padding above the first / below the last portent, still
+    // land here -- so there's no dead zone at the top/bottom edges where nothing catches the drag.
+    for (const timeline of this.element.querySelectorAll(".fronts-portent-timeline")) {
+      timeline.addEventListener("dragover", this.#onPortentDragOver.bind(this));
+      timeline.addEventListener("dragleave", this.#onPortentDragLeave.bind(this));
+      timeline.addEventListener("drop", this.#onPortentDrop.bind(this));
+    }
+    for (const picker of this.element.querySelectorAll(".fronts-danger-type-picker")) {
+      const menu = picker.querySelector(".fronts-danger-type-menu");
+      if (!menu) continue;
+      this.#dangerTypeMenus.set(picker, menu);
+      picker.addEventListener("toggle", this.#onTypePickerToggle.bind(this));
+    }
+  }
+
+  /** Danger cards clip overflow and set `perspective` for the flip animation, which traps an
+   *  absolutely-positioned menu inside the card's bounds -- with three cards in a row there's no
+   *  room for the related-move list to open into. On open, detach the menu to `.fronts-form` (the
+   *  element carrying the theme's CSS custom properties -- appending any higher would leave
+   *  `var(--surface)` etc. unresolved and render the menu's background transparent) and position
+   *  it with `absolute` coordinates measured against that same element's own box -- NOT `fixed`
+   *  with viewport coordinates, since Foundry's window chrome puts a transform/contain ancestor
+   *  between here and the viewport that silently redefines what `fixed` is relative to and made
+   *  the menu jump to the wrong spot on screen. On close, put it back inside the <details> where
+   *  the template expects it. */
+  #onTypePickerToggle(event) {
+    const picker = event.currentTarget;
+    const menu = this.#dangerTypeMenus.get(picker);
+    if (!menu) return;
+
+    if (!picker.open) {
+      picker.appendChild(menu);
+      menu.classList.remove("fronts-menu-floating");
+      menu.style.top = "";
+      menu.style.left = "";
+      return;
+    }
+
+    const root = picker.closest(".fronts-form") ?? this.element;
+    root.appendChild(menu);
+    menu.classList.add("fronts-menu-floating");
+    const rootRect = root.getBoundingClientRect();
+    const anchor = picker.querySelector(":scope > summary").getBoundingClientRect();
+    const gap = 6;
+    const left = Math.max(
+      8,
+      Math.min(anchor.right - rootRect.left - menu.offsetWidth, rootRect.width - menu.offsetWidth - 8)
+    );
+    let top = anchor.bottom - rootRect.top + gap;
+    if (
+      anchor.bottom + menu.offsetHeight > rootRect.bottom - 8 &&
+      anchor.top - menu.offsetHeight - gap >= rootRect.top
+    ) {
+      top = anchor.top - rootRect.top - menu.offsetHeight - gap;
+    }
+    menu.style.top = `${top}px`;
+    menu.style.left = `${left}px`;
   }
 
   /** The back face is absolutely positioned (so it can overlay the front for the 3D flip) and
@@ -198,6 +272,146 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
     member.img = data.type === "Actor"
       ? (!isWildcardToken && tokenSrc ? tokenSrc : (doc.img || ""))
       : (doc.thumb || doc.background?.src || "");
+    this.render();
+  }
+
+  #onPortentDragStart(event) {
+    const node = event.currentTarget.closest(".fronts-timeline-node");
+    const timeline = node.closest(".fronts-portent-timeline");
+    this.#draggedPortent = { dangerIndex: Number(node.dataset.dangerIndex), index: Number(node.dataset.index) };
+    event.dataTransfer.effectAllowed = "move";
+    node.classList.add("fronts-portent-dragging");
+
+    // Snapshot every real portent node's geometry now, before any drop-indicator margin gets
+    // applied -- dragover below reads from this fixed list instead of live rects, so a target's
+    // own indicator-induced shift can never feed back into where we think the pointer is relative
+    // to it. It also gives the whole timeline (including the doom node's box and any padding
+    // above/below it) a well-defined nearest-node answer, with no un-covered dead zones.
+    this.#portentDragTimeline = timeline;
+    this.#portentDragNodes = [...timeline.querySelectorAll(".fronts-timeline-node[data-index]")].map((n) => ({
+      node: n,
+      rect: n.getBoundingClientRect()
+    }));
+
+    // draggable="true" only lives on the small grip, so the browser's default drag image would
+    // just be a snapshot of that tiny icon. Build a translucent snapshot of the whole row instead
+    // and hand that to setDragImage so the card itself follows the cursor.
+    const rect = node.getBoundingClientRect();
+    const ghost = node.cloneNode(true);
+    ghost.classList.remove(
+      "fronts-portent-dragging",
+      "fronts-portent-drop-before",
+      "fronts-portent-drop-after",
+      "fronts-portent-drop-target"
+    );
+    ghost.style.position = "fixed";
+    ghost.style.top = "-9999px";
+    ghost.style.left = "-9999px";
+    ghost.style.width = `${rect.width}px`;
+    ghost.style.opacity = "0.6";
+    ghost.style.pointerEvents = "none";
+    ghost.style.margin = "0";
+    // cloneNode copies HTML attributes, not live IDL properties -- an input the GM typed into
+    // without triggering a re-render since would otherwise show its stale initial value on the ghost.
+    const sourceFields = node.querySelectorAll("input, select");
+    const ghostFields = ghost.querySelectorAll("input, select");
+    sourceFields.forEach((field, i) => {
+      if (field.type === "checkbox") ghostFields[i].checked = field.checked;
+      else ghostFields[i].value = field.value;
+    });
+    // Appended under this.element (not document.body) because the theme's colors are custom
+    // properties scoped to .fronts-form -- outside that subtree the ghost would inherit none of
+    // them and render unstyled.
+    this.element.appendChild(ghost);
+    event.dataTransfer.setDragImage(ghost, event.clientX - rect.left, event.clientY - rect.top);
+    // The browser reads the drag image synchronously when setDragImage is called, so the clone
+    // can be torn down right after -- keeping it any longer would just leave a stray DOM node.
+    requestAnimationFrame(() => ghost.remove());
+  }
+
+  #onPortentDragEnd(_event) {
+    this.#resetPortentDragState();
+  }
+
+  #resetPortentDragState() {
+    this.#portentDragTimeline
+      ?.querySelectorAll(".fronts-portent-dragging, .fronts-portent-drop-before, .fronts-portent-drop-after, .fronts-portent-drop-target")
+      .forEach((el) =>
+        el.classList.remove(
+          "fronts-portent-dragging",
+          "fronts-portent-drop-before",
+          "fronts-portent-drop-after",
+          "fronts-portent-drop-target"
+        )
+      );
+    this.#draggedPortent = null;
+    this.#dragOverNode = null;
+    this.#dragOverBefore = null;
+    this.#portentDragNodes = null;
+    this.#portentDragTimeline = null;
+  }
+
+  #onPortentDragOver(event) {
+    const timeline = event.currentTarget;
+    // Only react on the timeline the drag actually started in -- this both scopes reordering to
+    // the dragged portent's own danger card and skips the (harmless) listener on every other card.
+    if (!this.#draggedPortent || timeline !== this.#portentDragTimeline) return;
+    event.preventDefault();
+
+    // Find whichever snapshotted node's vertical midpoint the pointer is above; falling past the
+    // last one leaves it targeting that last node with before = false ("after the last portent").
+    // Because bubbling brings dragover here from anywhere in the timeline -- the doom node's box,
+    // any padding above the first node -- there's no child element whose absence would leave a
+    // dead zone the way per-node listeners did.
+    let target = this.#portentDragNodes[0];
+    let before = true;
+    for (const entry of this.#portentDragNodes) {
+      const mid = entry.rect.top + entry.rect.height / 2;
+      target = entry;
+      before = event.clientY < mid;
+      if (before) break;
+    }
+
+    if (target.node === this.#dragOverNode && before === this.#dragOverBefore) return;
+    this.#portentDragNodes.forEach((entry) =>
+      entry.node.classList.remove("fronts-portent-drop-before", "fronts-portent-drop-after", "fronts-portent-drop-target")
+    );
+    target.node.classList.add(before ? "fronts-portent-drop-before" : "fronts-portent-drop-after", "fronts-portent-drop-target");
+    this.#dragOverNode = target.node;
+    this.#dragOverBefore = before;
+  }
+
+  #onPortentDragLeave(event) {
+    const timeline = event.currentTarget;
+    // Moving over a child element still fires dragleave on the timeline too -- only treat it as a
+    // real exit once the pointer has actually left the timeline's own box.
+    if (timeline.contains(event.relatedTarget)) return;
+    this.#portentDragNodes?.forEach((entry) =>
+      entry.node.classList.remove("fronts-portent-drop-before", "fronts-portent-drop-after", "fronts-portent-drop-target")
+    );
+    this.#dragOverNode = null;
+    this.#dragOverBefore = null;
+  }
+
+  #onPortentDrop(event) {
+    event.preventDefault();
+    const timeline = event.currentTarget;
+    const dragged = this.#draggedPortent;
+    const targetNode = this.#dragOverNode;
+    const before = this.#dragOverBefore;
+    this.#resetPortentDragState();
+    if (!dragged || !targetNode || timeline !== targetNode.closest(".fronts-portent-timeline")) return;
+
+    const dangerIndex = dragged.dangerIndex;
+    const targetIndex = Number(targetNode.dataset.index);
+    const dropAt = before ? targetIndex : targetIndex + 1;
+    if (dropAt === dragged.index || dropAt === dragged.index + 1) return;
+
+    const portents = this.formState.dangers[dangerIndex].portents;
+    const [moved] = portents.splice(dragged.index, 1);
+    // Removing the dragged item shifts every later index down by one, so a drop target that was
+    // after it needs the same shift applied before re-inserting.
+    portents.splice(dragged.index < dropAt ? dropAt - 1 : dropAt, 0, moved);
     this.render();
   }
 

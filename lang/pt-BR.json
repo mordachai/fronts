@@ -51,7 +51,7 @@
       "PickMoveTitle": "Escolher movimento relacionado ao tipo",
       "PickCategoryFirst": "Escolha um tipo primeiro",
       "ImpulseLabel": "Impulso:",
-      "ImpulsePlaceholder": "Preenchido ao escolher um movimento",
+      "ImpulsePlaceholder": "Escolha um tipo e preset ou digite ",
       "FlipToMoves": "Ver Movimentos do MJ",
       "FlipToFront": "Ver Perigo",
       "Remove": "Remover perigo",
@@ -62,7 +62,8 @@
         "Placeholder": "Presságio terrível",
         "Add": "Presságio",
         "MarkTitle": "Marcar presságio como ocorrido",
-        "Remove": "Remover"
+        "Remove": "Remover",
+        "Reorder": "Arraste para reordenar"
       },
       "Doom": {
         "Placeholder": "— Desastre Iminente —",

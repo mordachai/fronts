@@ -51,7 +51,7 @@
       "PickMoveTitle": "Choose a move tied to the type",
       "PickCategoryFirst": "Choose a type first",
       "ImpulseLabel": "Impulse:",
-      "ImpulsePlaceholder": "Filled in when you choose a move",
+      "ImpulsePlaceholder": "Choose a Danger Type and preset or type in",
       "FlipToMoves": "See GM Moves",
       "FlipToFront": "See Danger",
       "Remove": "Remove danger",
@@ -62,7 +62,8 @@
         "Placeholder": "Grim portent",
         "Add": "Grim Portent",
         "MarkTitle": "Mark portent as having occurred",
-        "Remove": "Remove"
+        "Remove": "Remove",
+        "Reorder": "Drag to reorder"
       },
       "Doom": {
         "Placeholder": "— Impending Doom —",
