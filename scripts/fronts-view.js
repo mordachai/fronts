@@ -48,8 +48,8 @@ export class FrontsView extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     // A re-render (e.g. from toggling a portent) rebuilds the DOM, losing the inline height a
     // prior flip set -- reapply it for any card left showing its back face.
-    for (const flipEl of this.element.querySelectorAll(".danger-card-flip.is-flipped")) {
-      FrontsView.#matchHeightToFace(flipEl, flipEl.querySelector(".danger-card-back"));
+    for (const flipEl of this.element.querySelectorAll(".fronts-danger-card-flip.fronts-is-flipped")) {
+      FrontsView.#matchHeightToFace(flipEl, flipEl.querySelector(".fronts-danger-card-back"));
     }
   }
 
@@ -125,10 +125,10 @@ export class FrontsView extends HandlebarsApplicationMixin(ApplicationV2) {
     const danger = this.formState.dangers[index];
     danger.flipped = !danger.flipped;
 
-    const flipEl = target.closest(".danger-card")?.querySelector(".danger-card-flip");
-    flipEl?.classList.toggle("is-flipped", danger.flipped);
+    const flipEl = target.closest(".fronts-danger-card")?.querySelector(".fronts-danger-card-flip");
+    flipEl?.classList.toggle("fronts-is-flipped", danger.flipped);
 
-    const faceClass = danger.flipped ? ".danger-card-back" : ".danger-card-front";
+    const faceClass = danger.flipped ? ".fronts-danger-card-back" : ".fronts-danger-card-front";
     FrontsView.#matchHeightToFace(flipEl, flipEl?.querySelector(faceClass));
   }
 

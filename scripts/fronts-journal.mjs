@@ -160,7 +160,7 @@ function applyJournalOverviewEdits(entry, state) {
     if (portentEls.length) {
       danger.portents = Array.from(portentEls).map((li) => ({
         text: li.textContent.trim(),
-        done: li.classList.contains("is-done")
+        done: li.classList.contains("fronts-is-done")
       }));
     }
   });

@@ -103,12 +103,12 @@
   gap: 0.6rem;
 }
 
-.theme-switcher {
+.fronts-theme-switcher {
   position: relative;
   flex: 0 0 auto;
 }
 
-.theme-switcher summary {
+.fronts-theme-switcher summary {
   list-style: none;
   cursor: pointer;
   width: 2.1rem;
@@ -124,9 +124,9 @@
   box-shadow: var(--glow);
 }
 
-.theme-switcher summary::-webkit-details-marker { display: none; }
+.fronts-theme-switcher summary::-webkit-details-marker { display: none; }
 
-.theme-menu {
+.fronts-theme-menu {
   position: absolute;
   top: calc(100% + 0.4rem);
   right: 0;
@@ -142,7 +142,7 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-.theme-option {
+.fronts-theme-option {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -154,8 +154,8 @@
   font-size: 0.85rem;
 }
 
-.theme-option:hover { background: var(--surface-alt); }
-.theme-option.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.fronts-theme-option:hover { background: var(--surface-alt); }
+.fronts-theme-option.fronts-active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
 .fronts-category-toggle {
   display: flex;
@@ -181,7 +181,7 @@
   letter-spacing: 0.03em;
 }
 
-.fronts-category-toggle button.active {
+.fronts-category-toggle button.fronts-active {
   background: var(--accent);
   color: var(--surface);
   box-shadow: var(--glow);
@@ -240,7 +240,7 @@
   font-size: 0.95rem;
 }
 
-.section-add {
+.fronts-section-add {
   margin-left: auto;
   flex: 0 0 auto;
   width: 1.5rem;
@@ -255,18 +255,18 @@
   font-size: 0.65rem;
 }
 
-.section-add:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.fronts-section-add:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
 
 .fronts-meta-col:nth-child(2) h3 { color: var(--on-bg); }
 
-.chip-list {
+.fronts-chip-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin-bottom: 0.5rem;
 }
 
-.chip {
+.fronts-chip {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -276,7 +276,7 @@
   padding: 0.15rem 0.3rem 0.15rem 0.7rem;
 }
 
-.chip input[type="text"] {
+.fronts-chip input[type="text"] {
   border: none;
   background: transparent;
   padding: 0.15rem 0;
@@ -284,19 +284,19 @@
   min-width: 6rem;
 }
 
-.chip input[type="text"]:focus { box-shadow: none; }
+.fronts-chip input[type="text"]:focus { box-shadow: none; }
 
-.chip-list-full { flex-direction: column; }
+.fronts-chip-list-full { flex-direction: column; }
 
-.chip-list-full .chip { width: 100%; }
+.fronts-chip-list-full .fronts-chip { width: 100%; }
 
-.chip-list-full .chip input[type="text"] {
+.fronts-chip-list-full .fronts-chip input[type="text"] {
   width: auto;
   flex: 1;
   min-width: 0;
 }
 
-.cast-name-drop {
+.fronts-cast-name-drop {
   flex: 0 0 11rem;
   display: flex;
   align-items: center;
@@ -305,30 +305,30 @@
   transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
-.cast-name-drop.drag-over {
+.fronts-cast-name-drop.fronts-drag-over {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-.cast-name-drop .cast-name {
+.fronts-cast-name-drop .fronts-cast-name {
   flex: 1;
   min-width: 0;
 }
 
-.cast-name-drop.is-linked .cast-name { color: var(--accent); }
+.fronts-cast-name-drop.fronts-is-linked .fronts-cast-name { color: var(--accent); }
 
-.cast-link-icon {
+.fronts-cast-link-icon {
   flex: 0 0 auto;
   font-size: 0.75rem;
   color: var(--accent);
   cursor: pointer;
 }
 
-.cast-link-icon:hover { color: var(--accent-2); }
+.fronts-cast-link-icon:hover { color: var(--accent-2); }
 
 /* Round Actor/Scene avatar -- shared by the drop-zone chip (edit form) and the cast pill (view mode) */
 
-.cast-avatar {
+.fronts-cast-avatar {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 50%;
@@ -337,18 +337,18 @@
   flex: 0 0 auto;
 }
 
-.cast-avatar-wrap {
+.fronts-cast-avatar-wrap {
   position: relative;
   flex: 0 0 auto;
   display: inline-flex;
   cursor: pointer;
 }
 
-.cast-avatar-wrap:hover .cast-avatar { border-color: var(--accent); }
+.fronts-cast-avatar-wrap:hover .fronts-cast-avatar { border-color: var(--accent); }
 
 /* 150x150 "bubble" preview shown on hover -- pure CSS, no JS needed since the avatar's own src
    is reused as the popup's background image. */
-.cast-avatar-preview {
+.fronts-cast-avatar-preview {
   display: none;
   position: absolute;
   bottom: calc(100% + 10px);
@@ -365,7 +365,7 @@
   pointer-events: none;
 }
 
-.cast-avatar-preview::after {
+.fronts-cast-avatar-preview::after {
   content: "";
   position: absolute;
   top: 100%;
@@ -374,14 +374,14 @@
   border-top-color: var(--accent);
 }
 
-.cast-avatar-wrap:hover .cast-avatar-preview,
-.cast-pill:hover .cast-avatar-preview {
+.fronts-cast-avatar-wrap:hover .fronts-cast-avatar-preview,
+.fronts-cast-pill:hover .fronts-cast-avatar-preview {
   display: block;
 }
 
 /* Cast pill (view mode) */
 
-.cast-pill {
+.fronts-cast-pill {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -394,10 +394,10 @@
   white-space: nowrap;
 }
 
-.cast-pill.is-linked { cursor: pointer; }
-.cast-pill.is-linked:hover { border-color: var(--accent); }
+.fronts-cast-pill.fronts-is-linked { cursor: pointer; }
+.fronts-cast-pill.fronts-is-linked:hover { border-color: var(--accent); }
 
-.cast-pill-icon {
+.fronts-cast-pill-icon {
   flex: 0 0 auto;
   width: 1.5rem;
   height: 1.5rem;
@@ -410,11 +410,11 @@
   font-size: 0.7rem;
 }
 
-/* Cast entries are always wrapped in a .cast-pill (own border/shape), so the shared
+/* Cast entries are always wrapped in a .fronts-cast-pill (own border/shape), so the shared
    bullet marker would be redundant there -- only the Stakes column keeps it. */
 .fronts-meta-col:nth-child(1) .fronts-view-list li::before { content: none; }
 
-.chip-list-full .cast-chip .cast-description {
+.fronts-chip-list-full .fronts-cast-chip .fronts-cast-description {
   flex: 1;
   min-width: 0;
   color: var(--text-muted);
@@ -423,7 +423,7 @@
   margin-left: 0.2rem;
 }
 
-.chip-remove {
+.fronts-chip-remove {
   flex: 0 0 auto;
   width: 1.4rem;
   height: 1.4rem;
@@ -435,7 +435,7 @@
   line-height: 1;
 }
 
-.chip-remove:hover { background: var(--danger); color: #fff; }
+.fronts-chip-remove:hover { background: var(--danger); color: #fff; }
 
 /* Dangers */
 
@@ -450,7 +450,7 @@
 .fronts-dangers-header h3 { font-size: 0.95rem; }
 .fronts-dangers-hint { font-size: 0.75rem; color: var(--on-bg-muted); }
 .fronts-dangers-actions-start { margin-left: auto; }
-.fronts-dangers-actions-start + .section-add { margin-left: 0; }
+.fronts-dangers-actions-start + .fronts-section-add { margin-left: 0; }
 
 .fronts-dangers-row {
   display: flex;
@@ -461,14 +461,14 @@
   align-items: stretch;
 }
 
-.danger-card {
+.fronts-danger-card {
   flex: 1 1 calc((100% - 1.8rem) / 3);
   min-width: 260px;
   position: relative;
   perspective: 1600px;
 }
 
-.danger-card-flip {
+.fronts-danger-card-flip {
   position: relative;
   width: 100%;
   height: auto;
@@ -476,9 +476,9 @@
   transform-style: preserve-3d;
 }
 
-.danger-card-flip.is-flipped { transform: rotateY(180deg); }
+.fronts-danger-card-flip.fronts-is-flipped { transform: rotateY(180deg); }
 
-.danger-card-face {
+.fronts-danger-card-face {
   position: absolute;
   inset: 0;
   display: flex;
@@ -493,11 +493,11 @@
 /* The front face stays in normal flow so the flip container's height comes from its natural
    content instead of a fixed number -- the back face is the one that needs to overlay it
    (position: absolute, inset: 0) for the 3D flip to work. */
-.danger-card-front { position: relative; inset: auto; }
+.fronts-danger-card-front { position: relative; inset: auto; }
 
-.danger-card-back { transform: rotateY(180deg); height: fit-content; }
+.fronts-danger-card-back { transform: rotateY(180deg); height: fit-content; }
 
-.danger-flip-toggle {
+.fronts-danger-flip-toggle {
   flex: 0 0 auto;
   width: 1.7rem;
   height: 1.7rem;
@@ -508,9 +508,9 @@
   font-size: 0.85rem;
 }
 
-.danger-flip-toggle:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.fronts-danger-flip-toggle:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
 
-.danger-copy {
+.fronts-danger-copy {
   flex: 0 0 auto;
   width: 1.7rem;
   height: 1.7rem;
@@ -521,9 +521,9 @@
   font-size: 0.8rem;
 }
 
-.danger-copy:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.fronts-danger-copy:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
 
-.danger-back-head {
+.fronts-danger-back-head {
   display: flex;
   align-items: flex-start;
   gap: 0.4rem;
@@ -534,7 +534,7 @@
   border-top-right-radius: var(--radius);
 }
 
-.danger-back-heading {
+.fronts-danger-back-heading {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -542,48 +542,48 @@
   min-width: 0;
 }
 
-.danger-back-name {
+.fronts-danger-back-name {
   font-weight: 700;
   font-family: var(--font-heading);
   font-size: 1.2rem;
   line-height: 1.25;
 }
 
-.danger-back-type {
+.fronts-danger-back-type {
   font-weight: 400;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
 
-.danger-back-type:empty { display: none; }
+.fronts-danger-back-type:empty { display: none; }
 
-.danger-back-impulse {
+.fronts-danger-back-impulse {
   font-size: 0.82rem;
   font-style: italic;
   color: var(--text-muted);
 }
 
-.danger-back-impulse .danger-impulse-label {
+.fronts-danger-back-impulse .fronts-danger-impulse-label {
   font-size: inherit;
   font-style: normal;
   font-weight: 700;
   color: var(--text);
 }
 
-.danger-back-divider {
+.fronts-danger-back-divider {
   border: none;
   border-top: 1px solid var(--border);
   margin: 0.5rem 0.6rem;
 }
 
-.danger-moves {
+.fronts-danger-moves {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   padding: 0 0.6rem 0.6rem;
 }
 
-.danger-moves-title {
+.fronts-danger-moves-title {
   font-family: var(--font-heading);
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -592,22 +592,22 @@
   margin: 0 0 0.15rem;
 }
 
-.danger-move-input {
+.fronts-danger-move-input {
   border-radius: calc(var(--radius) * 0.5);
   background: var(--surface);
   padding: 0.3rem 0.5rem;
   font-size: 0.82rem;
 }
 
-.fronts-form input[type="text"].danger-move-input {
+.fronts-form input[type="text"].fronts-danger-move-input {
   border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
 }
 
-.fronts-form input[type="text"].danger-move-input:focus {
+.fronts-form input[type="text"].fronts-danger-move-input:focus {
   border-bottom-color: var(--accent);
 }
 
-.danger-card-head {
+.fronts-danger-card-head {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -618,22 +618,22 @@
   border-top-right-radius: var(--radius);
 }
 
-.danger-card-head-top {
+.fronts-danger-card-head-top {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
 
-.danger-type-row { gap: 0.3rem; }
+.fronts-danger-type-row { gap: 0.3rem; }
 
-.danger-field-row {
+.fronts-danger-field-row {
   display: flex;
   align-items: center;
   gap: 0.3rem;
 }
 
-.danger-type-input,
-.danger-impulse-input {
+.fronts-danger-type-input,
+.fronts-danger-impulse-input {
   flex: 1;
   min-width: 0;
   border-radius: calc(var(--radius) * 0.5);
@@ -642,18 +642,18 @@
   font-size: 0.85rem;
 }
 
-.danger-impulse-label {
+.fronts-danger-impulse-label {
   flex: 0 0 auto;
   font-size: 0.75rem;
   color: var(--text-muted);
 }
 
-.danger-type-picker {
+.fronts-danger-type-picker {
   position: relative;
   flex: 0 0 auto;
 }
 
-.danger-type-picker summary {
+.fronts-danger-type-picker summary {
   list-style: none;
   cursor: pointer;
   width: 1.9rem;
@@ -668,10 +668,10 @@
   font-size: 0.8rem;
 }
 
-.danger-type-picker summary:hover { color: var(--accent); border-color: var(--border-accent); }
-.danger-type-picker summary::-webkit-details-marker { display: none; }
+.fronts-danger-type-picker summary:hover { color: var(--accent); border-color: var(--border-accent); }
+.fronts-danger-type-picker summary::-webkit-details-marker { display: none; }
 
-.danger-type-menu {
+.fronts-danger-type-menu {
   position: absolute;
   top: calc(100% + 0.4rem);
   right: 0;
@@ -689,27 +689,27 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-.danger-type-menu-flat {
+.fronts-danger-type-menu-flat {
   width: min(14rem, 88vw);
 }
 
-.type-menu-empty {
+.fronts-type-menu-empty {
   font-size: 0.8rem;
   color: var(--text-muted);
   padding: 0.3rem 0.4rem;
 }
 
-.type-menu-group {
+.fronts-type-menu-group {
   padding-bottom: 0.3rem;
 }
 
-.type-menu-group + .type-menu-group {
+.fronts-type-menu-group + .fronts-type-menu-group {
   margin-top: 0.3rem;
   padding-top: 0.5rem;
   border-top: 1px solid var(--border);
 }
 
-.type-menu-group-label {
+.fronts-type-menu-group-label {
   font-family: var(--font-heading);
   font-size: 0.72rem;
   font-weight: 700;
@@ -719,7 +719,7 @@
   padding: 0.15rem 0.3rem 0.4rem;
 }
 
-.type-menu-option {
+.fronts-type-menu-option {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -737,21 +737,21 @@
   overflow-wrap: break-word;
 }
 
-.type-menu-option:hover { background: var(--surface-alt); border-color: var(--border-accent); }
+.fronts-type-menu-option:hover { background: var(--surface-alt); border-color: var(--border-accent); }
 
-.type-menu-option-name {
+.fronts-type-menu-option-name {
   font-weight: 600;
   font-size: 0.85rem;
   line-height: 1.25;
 }
 
-.type-menu-option-impulse {
+.fronts-type-menu-option-impulse {
   font-size: 0.78rem;
   line-height: 1.35;
   color: var(--text-muted);
 }
 
-.danger-index-badge {
+.fronts-danger-index-badge {
   flex: 0 0 auto;
   width: 1.6rem;
   height: 1.6rem;
@@ -766,7 +766,7 @@
   justify-content: center;
 }
 
-.danger-name {
+.fronts-danger-name {
   flex: 1;
   font-weight: 700;
   border: none;
@@ -775,7 +775,7 @@
   cursor: text;
 }
 
-.danger-remove {
+.fronts-danger-remove {
   flex: 0 0 auto;
   width: 1.7rem;
   height: 1.7rem;
@@ -785,30 +785,30 @@
   border-radius: calc(var(--radius) * 0.5);
 }
 
-.danger-remove:hover { color: #fff; background: var(--danger); }
+.fronts-danger-remove:hover { color: #fff; background: var(--danger); }
 
-.danger-card-body {
+.fronts-danger-card-body {
   padding: 0.6rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.form-row { display: flex; flex-direction: column; gap: 0.35rem; }
+.fronts-form-row { display: flex; flex-direction: column; gap: 0.35rem; }
 
 /* Portent timeline */
 
-.portent-timeline {
+.fronts-portent-timeline {
   display: flex;
   flex-direction: column;
 }
 
-.timeline-node {
+.fronts-timeline-node {
   display: flex;
   gap: 0.55rem;
 }
 
-.node-rail {
+.fronts-node-rail {
   flex: 0 0 auto;
   width: 1.4rem;
   display: flex;
@@ -816,7 +816,7 @@
   align-items: center;
 }
 
-.node-dot {
+.fronts-node-dot {
   position: relative;
   margin: 0;
   width: 0.9rem;
@@ -832,10 +832,10 @@
   transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
 
-.node-dot:hover { transform: scale(1.15); }
+.fronts-node-dot:hover { transform: scale(1.15); }
 
 /* Real checkbox is invisible but still covers the dot for click/keyboard access */
-.node-dot-input {
+.fronts-node-dot-input {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -843,7 +843,7 @@
   cursor: pointer;
 }
 
-.node-dot i {
+.fronts-node-dot i {
   font-size: 0.45rem;
   color: var(--surface);
   opacity: 0;
@@ -852,28 +852,28 @@
   pointer-events: none;
 }
 
-.timeline-node.is-done .node-dot {
+.fronts-timeline-node.fronts-is-done .fronts-node-dot {
   background: var(--accent);
   box-shadow: var(--glow);
 }
 
-.timeline-node.is-done .node-dot i {
+.fronts-timeline-node.fronts-is-done .fronts-node-dot i {
   opacity: 1;
   transform: scale(1);
 }
 
-.node-line {
+.fronts-node-line {
   flex: 1;
   width: 2px;
   min-height: 1.4rem;
   background: var(--border);
 }
 
-.timeline-node.is-done .node-line {
+.fronts-timeline-node.fronts-is-done .fronts-node-line {
   background: var(--accent);
 }
 
-.node-body {
+.fronts-node-body {
   flex: 1;
   display: flex;
   align-items: flex-start;
@@ -886,27 +886,27 @@
    connect seamlessly. The editor's node-text is an <input>, whose own padding/border make it
    taller than a plain line, so the same top alignment leaves the dot sitting visibly above the
    input's center instead. Center the row (and the remove button riding along with it) instead. */
-.fronts-edit .timeline-node { align-items: center; }
-.fronts-edit .node-body:not(.doom-body) { align-items: center; }
+.fronts-edit .fronts-timeline-node { align-items: center; }
+.fronts-edit .fronts-node-body:not(.fronts-doom-body) { align-items: center; }
 
 /* Centering the row only centers rail-vs-body as whole blocks -- the rail is still taller than
    the input (dot + connecting line vs. a single input row), so it wins that comparison and the
    dot stays pinned to its own top edge. Nudge the dot down by roughly half that height
    difference so it lands on the input's visual center instead. */
-.fronts-edit .node-dot:not(.doom-dot) { margin-top: 11px; }
+.fronts-edit .fronts-node-dot:not(.fronts-doom-dot) { margin-top: 11px; }
 
-.node-text {
+.fronts-node-text {
   flex: 1;
   padding: 0 0.5rem 0 0.5rem;
   font-size: 0.85rem;
 }
 
-.timeline-node.is-done .node-text {
+.fronts-timeline-node.fronts-is-done .fronts-node-text {
   text-decoration: line-through;
   color: var(--text-muted);
 }
 
-.node-remove {
+.fronts-node-remove {
   flex: 0 0 auto;
   width: 1.4rem;
   height: 1.4rem;
@@ -917,19 +917,19 @@
   font-size: 0.7rem;
 }
 
-.node-remove:hover { background: var(--danger); color: #fff; }
+.fronts-node-remove:hover { background: var(--danger); color: #fff; }
 
 /* Regular timeline-nodes stretch rail against body so node-line runs the full row height and
    connects seamlessly into the next node. The doom node has no line below it (it's terminal)
    and its body can run taller than the dot (wrapped text, or the doom picker + custom input in
    the editor), so it gets its own row alignment: center the dot against whatever height the
    body ends up needing, instead of pinning it to the top. */
-.timeline-node.doom-node {
+.fronts-timeline-node.fronts-doom-node {
   align-items: center;
 }
 
-.doom-node .node-dot,
-.doom-dot {
+.fronts-doom-node .fronts-node-dot,
+.fronts-doom-dot {
   width: 1.6rem;
   height: 1.6rem;
   border-radius: 50%;
@@ -942,21 +942,21 @@
   font-size: 0.75rem;
 }
 
-.doom-node.is-triggered .doom-dot {
+.fronts-doom-node.fronts-is-triggered .fronts-doom-dot {
   background: var(--danger);
   color: #fff;
   box-shadow: 0 0 10px color-mix(in srgb, var(--danger) 70%, transparent);
 }
 
-.doom-body {
+.fronts-doom-body {
   flex-direction: column;
   align-items: stretch;
   padding-bottom: 0;
   gap: 0.35rem;
 }
-.doom-body select { font-weight: 600; }
+.fronts-doom-body select { font-weight: 600; }
 
-.portent-add {
+.fronts-portent-add {
   align-self: flex-start;
   border: 1px dashed var(--border-accent);
   background: transparent;
@@ -1042,9 +1042,9 @@
     linear-gradient(160deg, #191a38, #0f1024);
 }
 
-.fronts-form[data-theme="modern"] .danger-card-face,
-.fronts-form[data-theme="modern"] .theme-menu,
-.fronts-form[data-theme="modern"] .chip,
+.fronts-form[data-theme="modern"] .fronts-danger-card-face,
+.fronts-form[data-theme="modern"] .fronts-theme-menu,
+.fronts-form[data-theme="modern"] .fronts-chip,
 .fronts-form[data-theme="modern"] .fronts-category-toggle,
 .fronts-form[data-theme="modern"] .fronts-name-input,
 .fronts-form[data-theme="modern"] textarea,
@@ -1085,14 +1085,14 @@
   border: 1px solid var(--border-accent);
 }
 
-.fronts-form[data-theme="fantasy"] .danger-card-face,
-.fronts-form[data-theme="fantasy"] .theme-menu,
+.fronts-form[data-theme="fantasy"] .fronts-danger-card-face,
+.fronts-form[data-theme="fantasy"] .fronts-theme-menu,
 .fronts-form[data-theme="fantasy"] .fronts-category-toggle {
   border: 2px solid var(--border-accent);
   box-shadow: inset 0 0 0 1px rgba(43, 28, 16, 0.25);
 }
 
-.fronts-form[data-theme="fantasy"] .danger-index-badge {
+.fronts-form[data-theme="fantasy"] .fronts-danger-index-badge {
   background: var(--accent);
   color: var(--surface-alt);
 }
@@ -1132,21 +1132,21 @@
   text-transform: uppercase;
 }
 
-.fronts-form[data-theme="cyberpunk"] .danger-card-face {
+.fronts-form[data-theme="cyberpunk"] .fronts-danger-card-face {
   border: 1px solid var(--border-accent);
   box-shadow: 0 0 14px rgba(45, 212, 191, 0.08);
 }
 
-.fronts-form[data-theme="cyberpunk"] .danger-card-head {
+.fronts-form[data-theme="cyberpunk"] .fronts-danger-card-head {
   background: linear-gradient(90deg, rgba(45, 212, 191, 0.18), rgba(59, 130, 246, 0.1));
 }
 
-.fronts-form[data-theme="cyberpunk"] .danger-index-badge {
+.fronts-form[data-theme="cyberpunk"] .fronts-danger-index-badge {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #0c0d22;
 }
 
-.fronts-form[data-theme="cyberpunk"] .fronts-category-toggle button.active {
+.fronts-form[data-theme="cyberpunk"] .fronts-category-toggle button.fronts-active {
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
@@ -1182,12 +1182,12 @@
   letter-spacing: 0.04em;
 }
 
-.fronts-form[data-theme="old-west"] .danger-card-face {
+.fronts-form[data-theme="old-west"] .fronts-danger-card-face {
   border: 2px solid var(--border);
   box-shadow: inset 0 0 0 4px rgba(58, 39, 22, 0.15);
 }
 
-.fronts-form[data-theme="old-west"] .danger-card-head {
+.fronts-form[data-theme="old-west"] .fronts-danger-card-head {
   background: repeating-linear-gradient(
     45deg,
     var(--surface-alt),
@@ -1198,24 +1198,24 @@
 }
 
 .fronts-form[data-theme="old-west"] .fronts-category-toggle,
-.fronts-form[data-theme="old-west"] .theme-menu {
+.fronts-form[data-theme="old-west"] .fronts-theme-menu {
   border: 2px solid var(--border);
 }
 
-.fronts-form[data-theme="old-west"] .node-dot,
-.fronts-form[data-theme="old-west"] .doom-dot {
+.fronts-form[data-theme="old-west"] .fronts-node-dot,
+.fronts-form[data-theme="old-west"] .fronts-doom-dot {
   border-radius: 2px;
   transform: rotate(45deg);
 }
 
-.fronts-form[data-theme="old-west"] .node-dot:hover {
+.fronts-form[data-theme="old-west"] .fronts-node-dot:hover {
   transform: rotate(45deg) scale(1.15);
 }
 
-.fronts-form[data-theme="old-west"] .doom-dot i { transform: rotate(-45deg); }
+.fronts-form[data-theme="old-west"] .fronts-doom-dot i { transform: rotate(-45deg); }
 
-.fronts-form[data-theme="old-west"] .node-dot i { transform: rotate(-45deg) scale(0.4); }
-.fronts-form[data-theme="old-west"] .timeline-node.is-done .node-dot i { transform: rotate(-45deg) scale(1); }
+.fronts-form[data-theme="old-west"] .fronts-node-dot i { transform: rotate(-45deg) scale(0.4); }
+.fronts-form[data-theme="old-west"] .fronts-timeline-node.fronts-is-done .fronts-node-dot i { transform: rotate(-45deg) scale(1); }
 
 /* ---------------------------------------------------------------- */
 /* Theme: Classic — traditional B&W RPG playbook sheet              */
@@ -1225,7 +1225,7 @@
   --radius: 0px; /* Sharp corners for a printed paper feel */
   --font-heading: 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
-  
+
   /* Pure Black & White Palette */
   --bg: #ffffff;
   --surface: #ffffff;
@@ -1241,7 +1241,7 @@
   --glow: none;
   --on-bg: #000000;
   --on-bg-muted: #555555;
-  
+
   background-image: none;
   background-color: var(--bg);
   border: 2px solid #000000;
@@ -1260,28 +1260,28 @@
 }
 
 /* Fix header button visibility against the black background */
-.fronts-form[data-theme="classic"] h3 .section-add {
+.fronts-form[data-theme="classic"] h3 .fronts-section-add {
   color: #ffffff;
   border-color: #ffffff;
 }
 
-.fronts-form[data-theme="classic"] h3 .section-add:hover {
+.fronts-form[data-theme="classic"] h3 .fronts-section-add:hover {
   background: #ffffff;
   color: #000000;
 }
 
 /* Danger cards as sharp, stark outlined boxes */
-.fronts-form[data-theme="classic"] .danger-card-face {
+.fronts-form[data-theme="classic"] .fronts-danger-card-face {
   border: 2px solid #000000;
   box-shadow: none;
 }
 
-.fronts-form[data-theme="classic"] .danger-card-head {
+.fronts-form[data-theme="classic"] .fronts-danger-card-head {
   background: #ffffff;
   border-bottom: 2px solid #000000;
 }
 
-.fronts-form[data-theme="classic"] .danger-index-badge {
+.fronts-form[data-theme="classic"] .fronts-danger-index-badge {
   background: #000000;
   color: #ffffff;
   border-radius: 0;
@@ -1289,38 +1289,38 @@
 
 /* Underlined inputs instead of pill shapes for the traditional fill-in-the-blank look */
 .fronts-form[data-theme="classic"] input[type="text"],
-.fronts-form[data-theme="classic"] .cast-name-drop,
-.fronts-form[data-theme="classic"] .chip {
+.fronts-form[data-theme="classic"] .fronts-cast-name-drop,
+.fronts-form[data-theme="classic"] .fronts-chip {
   border: none;
   border-bottom: 1px solid #000000;
   border-radius: 0;
   background: transparent;
 }
 
-.fronts-form[data-theme="classic"] .chip {
+.fronts-form[data-theme="classic"] .fronts-chip {
   padding-left: 0;
 }
 
 /* Square checkboxes instead of round dots for Grim Portents */
-.fronts-form[data-theme="classic"] .node-dot,
-.fronts-form[data-theme="classic"] .doom-dot {
+.fronts-form[data-theme="classic"] .fronts-node-dot,
+.fronts-form[data-theme="classic"] .fronts-doom-dot {
   border-radius: 0;
   border: 2px solid #000000;
   background: #ffffff;
 }
 
 /* Solid line for the portent timeline */
-.fronts-form[data-theme="classic"] .node-line {
+.fronts-form[data-theme="classic"] .fronts-node-line {
   background: #000000;
 }
 
 /* Active states for checkboxes */
-.fronts-form[data-theme="classic"] .doom-dot i {
+.fronts-form[data-theme="classic"] .fronts-doom-dot i {
   color: #000000;
 }
 
-.fronts-form[data-theme="classic"] .timeline-node.is-triggered .doom-dot,
-.fronts-form[data-theme="classic"] .timeline-node.is-done .node-dot {
+.fronts-form[data-theme="classic"] .fronts-timeline-node.fronts-is-triggered .fronts-doom-dot,
+.fronts-form[data-theme="classic"] .fronts-timeline-node.fronts-is-done .fronts-node-dot {
   background: #000000;
   color: #ffffff;
   box-shadow: none;
@@ -1328,7 +1328,7 @@
 
 /* Square off and high-contrast toggle/menu elements */
 .fronts-form[data-theme="classic"] .fronts-category-toggle,
-.fronts-form[data-theme="classic"] .theme-menu {
+.fronts-form[data-theme="classic"] .fronts-theme-menu {
   border: 2px solid #000000;
   border-radius: 0;
 }
@@ -1337,7 +1337,7 @@
   border-radius: 0;
 }
 
-.fronts-form[data-theme="classic"] .fronts-category-toggle button.active {
+.fronts-form[data-theme="classic"] .fronts-category-toggle button.fronts-active {
   background: #000000;
   color: #ffffff;
 }
@@ -1421,7 +1421,7 @@
   margin-top: 0;
 }
 
-.fronts-journal-portents li.is-done {
+.fronts-journal-portents li.fronts-is-done {
   text-decoration: line-through;
   opacity: 0.6;
 }
@@ -1524,7 +1524,7 @@
 .fronts-view-empty { opacity: 0.65; font-style: italic; }
 .fronts-view-list li.fronts-view-empty::before { content: none; }
 
-.danger-view-name {
+.fronts-danger-view-name {
   flex: 1;
   min-width: 0;
   font-weight: 700;
@@ -1532,32 +1532,32 @@
   overflow-wrap: break-word;
 }
 
-.danger-view-type {
+.fronts-danger-view-type {
   font-size: 0.8rem;
   color: var(--text-muted);
 }
 
-.danger-view-impulse {
+.fronts-danger-view-impulse {
   font-size: 0.82rem;
   font-style: italic;
   color: var(--text-muted);
 }
 
-.danger-view-impulse .danger-impulse-label {
+.fronts-danger-view-impulse .fronts-danger-impulse-label {
   font-size: inherit;
   font-style: normal;
   font-weight: 700;
   color: var(--text);
 }
 
-.danger-move-view {
+.fronts-danger-move-view {
   margin: 0;
   padding: 0.3rem 0.5rem;
   font-size: 0.82rem;
   border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
 }
 
-.danger-move-view:last-child { border-bottom: none; }
+.fronts-danger-move-view:last-child { border-bottom: none; }
 
 .fronts-linked-row {
   display: flex;
@@ -1576,4 +1576,4 @@
 
 .fronts-linked-sep { color: var(--on-bg-muted); }
 
-.fronts-view .node-dot { padding: 0; }
+.fronts-view .fronts-node-dot { padding: 0; }

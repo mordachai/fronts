@@ -14,11 +14,11 @@
     </button>
     {{/if}}
 
-    <details class="theme-switcher">
+    <details class="fronts-theme-switcher">
       <summary title="{{localize "FRONTS.Theme.SwitchTitle"}}"><i class="fas {{themeIcon}}"></i></summary>
-      <div class="theme-menu">
+      <div class="fronts-theme-menu">
         {{#each themes as |theme|}}
-        <button type="button" class="theme-option {{#if (eq theme.id ../state.theme)}}active{{/if}}"
+        <button type="button" class="fronts-theme-option {{#if (eq theme.id ../state.theme)}}fronts-active{{/if}}"
           data-action="setTheme" data-theme="{{theme.id}}">
           <i class="fas {{theme.icon}}"></i> {{theme.label}}
         </button>
@@ -49,14 +49,14 @@
         {{#each state.cast}}
         {{#if this.name}}
         <li>
-          <span class="cast-pill{{#if this.uuid}} is-linked{{/if}}"
+          <span class="fronts-cast-pill{{#if this.uuid}} fronts-is-linked{{/if}}"
             {{#if this.uuid}}data-action="openCastLink" data-uuid="{{this.uuid}}"
             title="{{localize "FRONTS.Cast.OpenLinked"}}"{{/if}}>
             {{#if this.img}}
-            <img class="cast-avatar" src="{{this.img}}" alt="">
-            <span class="cast-avatar-preview" style="background-image: url('{{this.img}}')"></span>
+            <img class="fronts-cast-avatar" src="{{this.img}}" alt="">
+            <span class="fronts-cast-avatar-preview" style="background-image: url('{{this.img}}')"></span>
             {{else}}
-            <i class="fas {{#if (eq this.docType "Scene")}}fa-map{{else}}fa-user{{/if}} cast-pill-icon"></i>
+            <i class="fas {{#if (eq this.docType "Scene")}}fa-map{{else}}fa-user{{/if}} fronts-cast-pill-icon"></i>
             {{/if}}
             <strong>{{this.name}}</strong>
           </span>{{#if this.description}} — {{this.description}}{{/if}}
@@ -84,51 +84,51 @@
 
   <div class="fronts-dangers-row">
     {{#each dangers as |danger dIndex|}}
-    <div class="danger-card">
-      <div class="danger-card-flip {{#if danger.flipped}}is-flipped{{/if}}">
-        <div class="danger-card-face danger-card-front">
-          <div class="danger-card-head">
-            <div class="danger-card-head-top">
-              <span class="danger-index-badge">{{danger.number}}</span>
-              <span class="danger-view-name">{{danger.name}}</span>
-              <button type="button" class="danger-flip-toggle" data-action="flipDanger" data-danger-index="{{dIndex}}"
+    <div class="fronts-danger-card">
+      <div class="fronts-danger-card-flip {{#if danger.flipped}}fronts-is-flipped{{/if}}">
+        <div class="fronts-danger-card-face fronts-danger-card-front">
+          <div class="fronts-danger-card-head">
+            <div class="fronts-danger-card-head-top">
+              <span class="fronts-danger-index-badge">{{danger.number}}</span>
+              <span class="fronts-danger-view-name">{{danger.name}}</span>
+              <button type="button" class="fronts-danger-flip-toggle" data-action="flipDanger" data-danger-index="{{dIndex}}"
                 title="{{localize "FRONTS.Danger.FlipToMoves"}}">
                 <i class="fas fa-arrows-rotate"></i>
               </button>
             </div>
-            {{#if danger.type}}<div class="danger-view-type">{{danger.type}}</div>{{/if}}
+            {{#if danger.type}}<div class="fronts-danger-view-type">{{danger.type}}</div>{{/if}}
             {{#if danger.impulse}}
-            <div class="danger-view-impulse"><span class="danger-impulse-label">{{localize "FRONTS.Danger.ImpulseLabel"}}</span> {{danger.impulse}}</div>
+            <div class="fronts-danger-view-impulse"><span class="fronts-danger-impulse-label">{{localize "FRONTS.Danger.ImpulseLabel"}}</span> {{danger.impulse}}</div>
             {{/if}}
           </div>
 
-          <div class="danger-card-body">
-            <div class="portent-timeline">
+          <div class="fronts-danger-card-body">
+            <div class="fronts-portent-timeline">
               {{#each danger.portents as |portent pIndex|}}
               {{#if portent.text}}
-              <div class="timeline-node {{#if portent.done}}is-done{{/if}}">
-                <div class="node-rail">
-                  <label class="node-dot" title="{{localize "FRONTS.Danger.Portent.MarkTitle"}}">
-                    <input type="checkbox" class="node-dot-input" data-portent-toggle
+              <div class="fronts-timeline-node {{#if portent.done}}fronts-is-done{{/if}}">
+                <div class="fronts-node-rail">
+                  <label class="fronts-node-dot" title="{{localize "FRONTS.Danger.Portent.MarkTitle"}}">
+                    <input type="checkbox" class="fronts-node-dot-input" data-portent-toggle
                       data-danger-index="{{dIndex}}" data-index="{{pIndex}}" {{#if portent.done}}checked{{/if}}>
                     <i class="fas fa-check"></i>
                   </label>
-                  <span class="node-line"></span>
+                  <span class="fronts-node-line"></span>
                 </div>
-                <div class="node-body">
-                  <span class="node-text">{{portent.text}}</span>
+                <div class="fronts-node-body">
+                  <span class="fronts-node-text">{{portent.text}}</span>
                 </div>
               </div>
               {{/if}}
               {{/each}}
 
               {{#if danger.doomLabel}}
-              <div class="timeline-node doom-node {{#if danger.allPortentsDone}}is-triggered{{/if}}">
-                <div class="node-rail">
-                  <span class="node-dot doom-dot"><i class="fas fa-skull"></i></span>
+              <div class="fronts-timeline-node fronts-doom-node {{#if danger.allPortentsDone}}fronts-is-triggered{{/if}}">
+                <div class="fronts-node-rail">
+                  <span class="fronts-node-dot fronts-doom-dot"><i class="fas fa-skull"></i></span>
                 </div>
-                <div class="node-body doom-body">
-                  <span class="node-text">{{danger.doomLabel}}</span>
+                <div class="fronts-node-body fronts-doom-body">
+                  <span class="fronts-node-text">{{danger.doomLabel}}</span>
                 </div>
               </div>
               {{/if}}
@@ -136,27 +136,27 @@
           </div>
         </div>
 
-        <div class="danger-card-face danger-card-back">
-          <div class="danger-back-head">
-            <span class="danger-index-badge">{{danger.number}}</span>
-            <div class="danger-back-heading">
-              <div class="danger-back-name">{{danger.name}}</div>
-              <div class="danger-back-type">{{danger.type}}</div>
-              <div class="danger-back-impulse"><span class="danger-impulse-label">{{localize "FRONTS.Danger.ImpulseLabel"}}</span> <span class="danger-back-impulse-value">{{danger.impulse}}</span></div>
+        <div class="fronts-danger-card-face fronts-danger-card-back">
+          <div class="fronts-danger-back-head">
+            <span class="fronts-danger-index-badge">{{danger.number}}</span>
+            <div class="fronts-danger-back-heading">
+              <div class="fronts-danger-back-name">{{danger.name}}</div>
+              <div class="fronts-danger-back-type">{{danger.type}}</div>
+              <div class="fronts-danger-back-impulse"><span class="fronts-danger-impulse-label">{{localize "FRONTS.Danger.ImpulseLabel"}}</span> <span class="fronts-danger-back-impulse-value">{{danger.impulse}}</span></div>
             </div>
-            <button type="button" class="danger-flip-toggle" data-action="flipDanger" data-danger-index="{{dIndex}}"
+            <button type="button" class="fronts-danger-flip-toggle" data-action="flipDanger" data-danger-index="{{dIndex}}"
               title="{{localize "FRONTS.Danger.FlipToFront"}}">
               <i class="fas fa-arrows-rotate"></i>
             </button>
           </div>
 
-          <hr class="danger-back-divider">
+          <hr class="fronts-danger-back-divider">
 
-          <div class="danger-moves">
-            <h5 class="danger-moves-title">{{localize "FRONTS.Danger.MovesTitle"}}</h5>
+          <div class="fronts-danger-moves">
+            <h5 class="fronts-danger-moves-title">{{localize "FRONTS.Danger.MovesTitle"}}</h5>
             {{#each danger.moves}}
             {{#if this}}
-            <p class="danger-move-view">{{this}}</p>
+            <p class="fronts-danger-move-view">{{this}}</p>
             {{/if}}
             {{/each}}
           </div>

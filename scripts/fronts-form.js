@@ -110,10 +110,10 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     // A re-render (e.g. adding a portent) rebuilds the DOM, losing the inline height a prior
     // flip set -- reapply it for any card left showing its back face.
-    for (const flipEl of this.element.querySelectorAll(".danger-card-flip.is-flipped")) {
-      FrontsForm.#matchHeightToFace(flipEl, flipEl.querySelector(".danger-card-back"));
+    for (const flipEl of this.element.querySelectorAll(".fronts-danger-card-flip.fronts-is-flipped")) {
+      FrontsForm.#matchHeightToFace(flipEl, flipEl.querySelector(".fronts-danger-card-back"));
     }
-    for (const zone of this.element.querySelectorAll(".cast-name-drop")) {
+    for (const zone of this.element.querySelectorAll(".fronts-cast-name-drop")) {
       zone.addEventListener("dragover", this.#onCastDragOver.bind(this));
       zone.addEventListener("dragleave", this.#onCastDragLeave.bind(this));
       zone.addEventListener("drop", this.#onCastDrop.bind(this));
@@ -137,7 +137,7 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Hand-typing over a name that came from a dropped Actor/Scene breaks the link -- it no
     // longer reflects that document, so it goes back to being plain text.
-    if (el.classList.contains("cast-name")) {
+    if (el.classList.contains("fronts-cast-name")) {
       const index = Number(el.dataset.field.match(/^cast\.(\d+)\.name$/)?.[1]);
       const member = this.formState.cast[index];
       if (member?.uuid) {
@@ -146,9 +146,9 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
         member.img = "";
         // Drop the stale avatar/link immediately rather than waiting for a re-render (which
         // would steal focus from the input the GM is still typing in).
-        const zone = el.closest(".cast-name-drop");
-        zone?.classList.remove("is-linked");
-        zone?.querySelector(".cast-avatar-wrap, .cast-link-icon")?.remove();
+        const zone = el.closest(".fronts-cast-name-drop");
+        zone?.classList.remove("fronts-is-linked");
+        zone?.querySelector(".fronts-cast-avatar-wrap, .fronts-cast-link-icon")?.remove();
       }
     }
 
@@ -158,17 +158,17 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
   #onCastDragOver(event) {
     event.preventDefault();
-    event.currentTarget.classList.add("drag-over");
+    event.currentTarget.classList.add("fronts-drag-over");
   }
 
   #onCastDragLeave(event) {
-    event.currentTarget.classList.remove("drag-over");
+    event.currentTarget.classList.remove("fronts-drag-over");
   }
 
   async #onCastDrop(event) {
     event.preventDefault();
     const zone = event.currentTarget;
-    zone.classList.remove("drag-over");
+    zone.classList.remove("fronts-drag-over");
 
     let data;
     try {
@@ -338,23 +338,23 @@ export class FrontsForm extends HandlebarsApplicationMixin(ApplicationV2) {
     const danger = this.formState.dangers[index];
     danger.flipped = !danger.flipped;
 
-    const card = target.closest(".danger-card");
+    const card = target.closest(".fronts-danger-card");
 
     // Hand-typed name/type/impulse update formState on "input" without a re-render (to keep focus),
     // so the back face's read-only copies can go stale. Sync them here, right before the flip, instead
     // of calling this.render() -- a full re-render would rebuild the element already in its final rotated
     // state and the CSS transition would never play.
-    const nameEl = card?.querySelector(".danger-back-name");
+    const nameEl = card?.querySelector(".fronts-danger-back-name");
     if (nameEl) nameEl.textContent = danger.name;
-    const typeEl = card?.querySelector(".danger-back-type");
+    const typeEl = card?.querySelector(".fronts-danger-back-type");
     if (typeEl) typeEl.textContent = danger.type;
-    const impulseEl = card?.querySelector(".danger-back-impulse-value");
+    const impulseEl = card?.querySelector(".fronts-danger-back-impulse-value");
     if (impulseEl) impulseEl.textContent = danger.impulse;
 
-    const flipEl = card?.querySelector(".danger-card-flip");
-    flipEl?.classList.toggle("is-flipped", danger.flipped);
+    const flipEl = card?.querySelector(".fronts-danger-card-flip");
+    flipEl?.classList.toggle("fronts-is-flipped", danger.flipped);
 
-    const faceClass = danger.flipped ? ".danger-card-back" : ".danger-card-front";
+    const faceClass = danger.flipped ? ".fronts-danger-card-back" : ".fronts-danger-card-front";
     FrontsForm.#matchHeightToFace(flipEl, flipEl?.querySelector(faceClass));
   }
 
